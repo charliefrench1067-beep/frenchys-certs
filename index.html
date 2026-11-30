@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frenchy's Heating & Cooling | Certificates v6</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 90px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #081c1e;
+      color: #f3f7f7;
+    }
+    header {
+      background: #0d3b3e;
+      border-bottom: 3px solid #c86d3b;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .hdr-row {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .hdr-title { font-size: 17px; font-weight: bold; color: #fff; }
+    .hdr-sub { font-size: 12px; color: #e08653; }
+    .status-pill {
+      background: #134e52;
+      border: 1px solid #2ea87e;
+      color: #b7f5de;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .tabs {
+      max-width: 920px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 8px;
+      background: #0f2c2f;
+      color: #b8d0d2;
+      border: 1px solid #235358;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #c86d3b;
+      color: #fff;
+      border-color: #f4c095;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .box {
+      background: #0f2c2f;
+      border: 1px solid #235358;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #235358;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .box-head h2 {
+      margin: 0;
+      font-size: 15px;
+      color: #e08653;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 650px) {
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: #a7c2c4;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      background: #072224;
+      color: #fff;
+      border: 1px solid #235358;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+    textarea { min-height: 70px; }
+    button {
+      padding: 9px 13px;
+      border-radius: 7px;
+      border: 1px solid #3d757a;
+      background: #18575c;
+      color: #fff;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #c86d3b;
+      border-color: #f4c095;
+    }
+    button.danger {
+      background: #7d2525;
+      border-color: #d9534f;
+    }
+    button.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .app-card {
+      background: #13363a;
+      border: 1px solid #296166;
+      border-left: 4px solid #c86d3b;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .app-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .fire-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 700px) {
+      .fire-grid { grid-template-columns: 1fr; }
+    }
+    .fire-box {
+      background: #072224;
+      border: 1px solid #235358;
+      border-radius: 7px;
+      padding: 10px;
+    }
+    .fire-title {
+      font-weight: bold;
+      font-size: 13px;
+      color: #e08653;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .sig-wrap {
+      background: #fff;
+      border: 2px solid #c86d3b;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    canvas.sig-pad {
+      display: block;
+      width: 100%;
+      height: 140px;
+      background: #fff;
+      touch-action: none;
+    }
+    .sig-bar {
+      background: #e9f0f0;
+      color: #162a2c;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #072224;
+      border-top: 2px solid #235358;
+      padding: 10px 12px;
+      z-index: 25;
+    }
+    .bottom-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .bottom-inner button { flex: 1; }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 50;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-bg.open { display: block; }
+    .modal-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      color: #162a2c;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .modal-top {
+      background: #0d3b3e;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #previewArea {
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      background: #fff;
+    }
+    .cert-sheet {
+      padding: 20px;
+      color: #1a2b2c;
+    }
+    .cert-banner {
+      background: #0d3b3e;
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 4px solid #c86d3b;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cert-banner h2 {
+      margin: 0 0 3px 0;
+      font-size: 19px;
+      color: #fff;
+    }
+    .cert-banner .sub {
+      color: #f4c095;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .cert-badge {
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .badge-pass { background: #1c7c54; color: #fff; }
+    .badge-warn { background: #c86d3b; color: #fff; }
+    .badge-fail { background: #a82020; color: #fff; }
+    .cert-sec-hdr {
+      background: #0d3b3e;
+      color: #fff;
+      padding: 5px 10px;
+      font-weight: bold;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-left: 4px solid #c86d3b;
+      margin-top: 14px;
+      margin-bottom: 0;
+    }
+    .cert-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .cert-tbl th, .cert-tbl td {
+      border: 1px solid #c5d4d5;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .cert-tbl th {
+      background: #eef4f4;
+      color: #0d3b3e;
+      font-weight: bold;
+    }
+    .arch-card {
+      background: #13363a;
+      border: 1px solid #296166;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #msgBar {
+      max-width: 920px;
+      margin: 8px auto 0;
+      padding: 0 12px;
+      font-size: 12px;
+      color: #8ce9c6;
+      min-height: 18px;
+    }
+    @media print {
+      header, .tabs, .wrap, .bottom-bar, .modal-top, #msgBar { display: none !important; }
+      .modal-bg { position: static; background: #fff; padding: 0; display: block !important; }
+      .modal-box { max-width: 100%; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-row">
+      <div>
+        <div class="hdr-title">Frenchy's Heating &amp; Cooling</div>
+        <div class="hdr-sub">Gas Safe &bull; LPG &bull; OFTEC Certificates</div>
+      </div>
+      <div id="bootBadge" class="status-pill">v6 Booting...</div>
+    </div>
+  </header>
+
+  <div id="msgBar"></div>
+
+  <div class="tabs">
+    <button type="button" id="tabBtnForm" class="tab-btn active">Certificate</button>
+    <button type="button" id="tabBtnArchive" class="tab-btn">Archive (<span id="archCount">0</span>)</button>
+    <button type="button" id="tabBtnEngineer" class="tab-btn">Engineer</button>
+  </div>
+
+  <div class="wrap">
+    <div id="panelForm" class="panel active">
+      <div class="box">
+        <div class="box-head">
+          <h2>1. Certificate Details</h2>
+          <button type="button" id="resetBtn" class="sm">Reset Blank</button>
+        </div>
+        <div class="row-3">
+          <div>
+            <label for="certType">Certificate Type</label>
+            <select id="certType">
+              <option value="CP12 Landlord Gas Safety Record">CP12 Landlord Gas Safety Record</option>
+              <option value="CP14 Commercial Gas Safety Record">CP14 Commercial Gas Safety Record</option>
+              <option value="CP15 Commercial Catering Inspection">CP15 Commercial Catering Inspection</option>
+              <option value="LPG Gas Safety Record">LPG Gas Safety Record</option>
+              <option value="OFTEC CD/11 Oil Service Report">OFTEC CD/11 Oil Service Report</option>
+              <option value="Service & Combustion Report">Service &amp; Combustion Report</option>
+            </select>
+          </div>
+          <div>
+            <label for="certNo">Certificate Number</label>
+            <input type="text" id="certNo" />
+          </div>
+          <div>
+            <label for="outcome">Outcome</label>
+            <select id="outcome">
+              <option value="PASS - Safe to Use">PASS - Safe to Use</option>
+              <option value="PASS - Advisory Noted">PASS - Advisory Noted</option>
+              <option value="FAIL - At Risk (AR)">FAIL - At Risk (AR)</option>
+              <option value="FAIL - Immediately Dangerous (ID)">FAIL - Immediately Dangerous (ID)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-3">
+          <div>
+            <label for="issueDate">Inspection Date</label>
+            <input type="date" id="issueDate" />
+          </div>
+          <div>
+            <label for="dueDate">Next Due Date</label>
+            <input type="date" id="dueDate" />
+          </div>
+          <div>
+            <label for="tightness">Tightness / Pressure</label>
+            <input type="text" id="tightness" value="Pass - Tightness OK (21 mbar)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h2>2. Client &amp; Property</h2>
+          <button type="button" id="copyAddrBtn" class="sm">Copy to Site</button>
+        </div>
+        <div class="row-2">
+          <div>
+            <label for="clientName">Client / Landlord Name</label>
+            <input type="text" id="clientName" placeholder="e.g. Oakwood Care Home" />
+          </div>
+          <div>
+            <label for="clientPhone">Phone / Email</label>
+            <input type="text" id="clientPhone" placeholder="e.g. 07700 900123" />
+          </div>
+          <div>
+            <label for="clientAddr">Client Address</label>
+            <input type="text" id="clientAddr" placeholder="Billing address" />
+          </div>
+          <div>
+            <label for="siteAddr">Property / Site Address</label>
+            <input type="text" id="siteAddr" placeholder="Property address" />
+          </div>
+          <div>
+            <label for="sitePostcode">Postcode</label>
+            <input type="text" id="sitePostcode" placeholder="e.g. IP1 2AB" />
+          </div>
+          <div>
+            <label for="contactName">Tenant / Site Contact</label>
+            <input type="text" id="contactName" placeholder="Contact name" />
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h2>3. Appliances &amp; Combustion Readings</h2>
+          <button type="button" id="addAppBtn" class="primary sm">+ Add Appliance</button>
+        </div>
+        <div id="appsContainer"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h2>4. Alarms, Analyser &amp; Notes</h2>
+        </div>
+        <div class="row-3">
+          <div>
+            <label for="coAlarm">CO Alarm</label>
+            <select id="coAlarm">
+              <option value="Yes - Tested & Audible">Yes - Tested &amp; Audible</option>
+              <option value="No - Advised Customer">No - Advised Customer</option>
+              <option value="N/A">N/A</option>
+            </select>
+          </div>
+          <div>
+            <label for="smokeAlarm">Smoke / Heat Alarm</label>
+            <select id="smokeAlarm">
+              <option value="Yes - Operational">Yes - Operational</option>
+              <option value="No - Not Present">No - Not Present</option>
+              <option value="N/A">N/A</option>
+            </select>
+          </div>
+          <div>
+            <label for="analyser">Flue Gas Analyser</label>
+            <input type="text" id="analyser" value="Sprint Pro2" />
+          </div>
+        </div>
+        <div>
+          <label for="notes">Defects / Work Carried Out / Notes</label>
+          <textarea id="notes" placeholder="Enter notes, warning notice references, service checks..."></textarea>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h2>5. Signatures</h2>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>Engineer Signature</label>
+            <div class="sig-wrap">
+              <canvas id="padEng" class="sig-pad" width="400" height="140"></canvas>
+              <div class="sig-bar">
+                <span>Sign above</span>
+                <span>
+                  <button type="button" id="undoEng" class="sm">Undo</button>
+                  <button type="button" id="clearEng" class="sm danger">Clear</button>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label>Customer / Tenant Signature</label>
+            <div class="sig-wrap">
+              <canvas id="padCust" class="sig-pad" width="400" height="140"></canvas>
+              <div class="sig-bar">
+                <span>Sign above</span>
+                <span>
+                  <button type="button" id="undoCust" class="sm">Undo</button>
+                  <button type="button" id="clearCust" class="sm danger">Clear</button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelArchive" class="panel">
+      <div class="box">
+        <div class="box-head">
+          <h2>Saved Certificates</h2>
+        </div>
+        <div style="margin-bottom: 10px;">
+          <input type="search" id="searchBox" placeholder="Search client, postcode, cert number..." />
+        </div>
+        <div id="archiveContainer"></div>
+      </div>
+    </div>
+
+    <div id="panelEngineer" class="panel">
+      <div class="box">
+        <div class="box-head">
+          <h2>Engineer &amp; Business Details</h2>
+          <button type="button" id="saveEngBtn" class="primary sm">Save Engineer</button>
+        </div>
+        <div class="row-2">
+          <div>
+            <label for="engCompany">Company Name</label>
+            <input type="text" id="engCompany" value="Frenchy's Heating and Cooling" />
+          </div>
+          <div>
+            <label for="engName">Engineer Name</label>
+            <input type="text" id="engName" placeholder="Full name" />
+          </div>
+          <div>
+            <label for="engGasSafe">Gas Safe No.</label>
+            <input type="text" id="engGasSafe" placeholder="Registration number" />
+          </div>
+          <div>
+            <label for="engOftec">OFTEC / ID Card No.</label>
+            <input type="text" id="engOftec" placeholder="OFTEC / ID number" />
+          </div>
+          <div>
+            <label for="engPhone">Business Phone / Email</label>
+            <input type="text" id="engPhone" placeholder="e.g. 07700 900000 | info@frenchys.co.uk" />
+          </div>
+          <div>
+            <label for="engArea">Service Area / Address</label>
+            <input type="text" id="engArea" placeholder="East Anglia & Essex" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" id="saveBtn">Save Record</button>
+      <button type="button" id="previewBtn">Preview</button>
+      <button type="button" id="pdfBtn" class="primary">Download PDF</button>
+    </div>
+  </div>
+
+  <div id="modalBg" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong>Certificate Preview</strong>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="modalPdfBtn" class="primary sm">Download PDF</button>
+          <button type="button" id="modalPrintBtn" class="sm">Print</button>
+          <button type="button" id="modalCloseBtn" class="danger sm">Close</button>
+        </div>
+      </div>
+      <div id="previewArea"></div>
+    </div>
+  </div>
+
+  <script>
+    if (typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        for (var i = 0; i < regs.length; i++) {
+          regs[i].unregister();
+        }
+      });
+    }
+
+    var state = {
+      certId: null,
+      apps: [],
+      previewCert: null
+    };
+
+    function say(txt) {
+      var el = document.getElementById("msgBar");
+      if (el) el.textContent = txt;
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function makeCertNo() {
+      var d = new Date();
+      return "FHC-" + d.getFullYear() + "-" + String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function todayIso() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function plusOneYear(iso) {
+      if (!iso || iso.indexOf("-") === -1) return "";
+      var p = iso.split("-");
+      return (parseInt(p[0], 10) + 1) + "-" + p[1] + "-" + p[2];
+    }
+
+    function newAppliance() {
+      return {
+        loc: "",
+        model: "",
+        kind: "Combi Boiler",
+        flue: "Room Sealed",
+        serial: "",
+        press: "",
+        kw: "",
+        hCo2: "",
+        hCo: "",
+        hRatio: "",
+        hFlue: "",
+        hEff: "",
+        lCo2: "",
+        lCo: "",
+        lRatio: "",
+        lFlue: "",
+        lEff: "",
+        safety: "Pass",
+        vent: "Pass",
+        flueOk: "Pass",
+        flame: "Pass",
+        safeUse: "Yes"
+      };
+    }
+
+    function calcRatio(co2Str, coStr) {
+      var co2 = parseFloat(co2Str);
+      var co = parseFloat(coStr);
+      if (!isFinite(co2) || co2 <= 0 || !isFinite(co) || co < 0) return "";
+      return ((co / 10000) / co2).toFixed(4);
+    }
+
+    function renderApps() {
+      var host = document.getElementById("appsContainer");
+      if (!host) return;
+      var html = "";
+      for (var i = 0; i < state.apps.length; i++) {
+        var a = state.apps[i];
+        html += '<div class="app-card">';
+        html += '  <div class="app-top">';
+        html += '    <strong>Appliance #' + (i + 1) + (a.model ? " - " + esc(a.model) : "") + "</strong>";
+        html += '    <div>';
+        html += '      <button type="button" class="sm" onclick="dupApp(' + i + ')">Duplicate</button> ';
+        if (state.apps.length > 1) {
+          html += '<button type="button" class="sm danger" onclick="delApp(' + i + ')">Remove</button>';
+        }
+        html += "    </div>";
+        html += "  </div>";
+        html += '  <div class="row-3">';
+        html += '    <div><label>Location</label><input type="text" value="' + esc(a.loc) + '" oninput="setAppField(' + i + ",'loc',this.value)\" placeholder=\"Kitchen / Utility\" /></div>";
+        html += '    <div><label>Make &amp; Model</label><input type="text" value="' + esc(a.model) + '" oninput="setAppField(' + i + ",'model',this.value)\" placeholder=\"Boiler / Appliance\" /></div>";
+        html += '    <div><label>Type</label><input type="text" value="' + esc(a.kind) + '" oninput="setAppField(' + i + ",'kind',this.value)\" /></div>";
+        html += "  </div>";
+        html += '  <div class="row-3">';
+        html += '    <div><label>Flue / Serial</label><input type="text" value="' + esc(a.serial) + '" oninput="setAppField(' + i + ",'serial',this.value)\" placeholder=\"Serial / GC\" /></div>";
+        html += '    <div><label>Pressure / kW</label><input type="text" value="' + esc(a.press) + '" oninput="setAppField(' + i + ",'press',this.value)\" placeholder=\"e.g. 20 mbar / 24kW\" /></div>";
+        html += '    <div><label>Safe to Use?</label><select onchange="setAppField(' + i + ",'safeUse',this.value)\"><option value=\"Yes\"" + (a.safeUse === "Yes" ? " selected" : "") + ">Yes</option><option value=\"No - AR\"" + (a.safeUse === "No - AR" ? " selected" : "") + ">No - At Risk (AR)</option><option value=\"No - ID\"" + (a.safeUse === "No - ID" ? " selected" : "") + ">No - Immediately Dangerous (ID)</option></select></div>";
+        html += "  </div>";
+
+        html += '  <div class="fire-grid">';
+        html += '    <div class="fire-box">';
+        html += '      <div class="fire-title"><span>High Rate / High Fire</span><span id="hRatioLbl_' + i + '">' + esc(a.hRatio || "Ratio") + "</span></div>";
+        html += '      <div class="row-3">';
+        html += '        <div><label>CO2 %</label><input type="number" step="0.01" value="' + esc(a.hCo2) + '" oninput="setComb(' + i + ",'h','Co2',this.value)\" /></div>";
+        html += '        <div><label>CO ppm</label><input type="number" step="1" value="' + esc(a.hCo) + '" oninput="setComb(' + i + ",'h','Co',this.value)\" /></div>";
+        html += '        <div><label>Ratio</label><input id="hRatioInp_' + i + '" type="text" value="' + esc(a.hRatio) + '" oninput="setAppField(' + i + ",'hRatio',this.value)\" /></div>";
+        html += "      </div>";
+        html += '      <div class="row-2">';
+        html += '        <div><label>Flue Temp C</label><input type="text" value="' + esc(a.hFlue) + '" oninput="setAppField(' + i + ",'hFlue',this.value)\" /></div>";
+        html += '        <div><label>Efficiency %</label><input type="text" value="' + esc(a.hEff) + '" oninput="setAppField(' + i + ",'hEff',this.value)\" /></div>";
+        html += "      </div>";
+        html += "    </div>";
+
+        html += '    <div class="fire-box">';
+        html += '      <div class="fire-title"><span>Low Rate / Low Fire</span><span id="lRatioLbl_' + i + '">' + esc(a.lRatio || "Ratio") + "</span></div>";
+        html += '      <div class="row-3">';
+        html += '        <div><label>CO2 %</label><input type="number" step="0.01" value="' + esc(a.lCo2) + '" oninput="setComb(' + i + ",'l','Co2',this.value)\" /></div>";
+        html += '        <div><label>CO ppm</label><input type="number" step="1" value="' + esc(a.lCo) + '" oninput="setComb(' + i + ",'l','Co',this.value)\" /></div>";
+        html += '        <div><label>Ratio</label><input id="lRatioInp_' + i + '" type="text" value="' + esc(a.lRatio) + '" oninput="setAppField(' + i + ",'lRatio',this.value)\" /></div>";
+        html += "      </div>";
+        html += '      <div class="row-2">';
+        html += '        <div><label>Flue Temp C</label><input type="text" value="' + esc(a.lFlue) + '" oninput="setAppField(' + i + ",'lFlue',this.value)\" /></div>";
+        html += '        <div><label>Efficiency %</label><input type="text" value="' + esc(a.lEff) + '" oninput="setAppField(' + i + ",'lEff',this.value)\" /></div>";
+        html += "      </div>";
+        html += "    </div>";
+        html += "  </div>";
+        html += "</div>";
+      }
+      host.innerHTML = html;
+    }
+
+    function setAppField(idx, key, val) {
+      if (state.apps[idx]) state.apps[idx][key] = val;
+    }
+
+    function setComb(idx, rate, field, val) {
+      var app = state.apps[idx];
+      if (!app) return;
+      if (field === "Co2") app[rate + "Co2"] = val;
+      if (field === "Co") app[rate + "Co"] = val;
+      var r = calcRatio(app[rate + "Co2"], app[rate + "Co"]);
+      if (r) {
+        app[rate + "Ratio"] = r;
+        var inp = document.getElementById(rate + "RatioInp_" + idx);
+        var lbl = document.getElementById(rate + "RatioLbl_" + idx);
+        if (inp) inp.value = r;
+        if (lbl) lbl.textContent = r;
+      }
+    }
+
+    function addAppliance() {
+      state.apps.push(newAppliance());
+      renderApps();
+      say("Added Appliance #" + state.apps.length);
+    }
+
+    function dupApp(idx) {
+      if (!state.apps[idx]) return;
+      var copy = JSON.parse(JSON.stringify(state.apps[idx]));
+      state.apps.splice(idx + 1, 0, copy);
+      renderApps();
+      say("Duplicated Appliance #" + (idx + 1));
+    }
+
+    function delApp(idx) {
+      if (state.apps.length <= 1) return;
+      state.apps.splice(idx, 1);
+      renderApps();
+      say("Removed appliance");
+    }
+
+    var pads = {
+      eng: { strokes: [], drawing: false },
+      cust: { strokes: [], drawing: false }
+    };
+
+    function getPos(canvas, e) {
+      var rect = canvas.getBoundingClientRect();
+      var cx = e.clientX;
+      var cy = e.clientY;
+      if ((cx == null || cy == null) && e.touches && e.touches.length) {
+        cx = e.touches[0].clientX;
+        cy = e.touches[0].clientY;
+      }
+      var scaleX = rect.width ? (canvas.width / rect.width) : 1;
+      var scaleY = rect.height ? (canvas.height / rect.height) : 1;
+      return {
+        x: ((cx || 0) - rect.left) * scaleX,
+        y: ((cy || 0) - rect.top) * scaleY
+      };
+    }
+
+    function drawPad(key) {
+      var id = key === "eng" ? "padEng" : "padCust";
+      var c = document.getElementById(id);
+      if (!c) return;
+      var ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "#0d3b3e";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      var st = pads[key].strokes;
+      for (var i = 0; i < st.length; i++) {
+        var pts = st[i];
+        if (!pts.length) continue;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (var j = 1; j < pts.length; j++) {
+          ctx.lineTo(pts[j].x, pts[j].y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function initPad(key, canvasId) {
+      var c = document.getElementById(canvasId);
+      if (!c) return;
+      function down(e) {
+        e.preventDefault();
+        pads[key].drawing = true;
+        var pt = getPos(c, e);
+        pads[key].strokes.push([pt]);
+        drawPad(key);
+      }
+      function move(e) {
+        if (!pads[key].drawing) return;
+        e.preventDefault();
+        var pt = getPos(c, e);
+        var cur = pads[key].strokes[pads[key].strokes.length - 1];
+        if (cur) cur.push(pt);
+        drawPad(key);
+      }
+      function up() {
+        pads[key].drawing = false;
+      }
+      c.addEventListener("pointerdown", down);
+      c.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+      c.addEventListener("touchstart", down, { passive: false });
+      c.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", up);
+    }
+
+    function undoPad(key) {
+      pads[key].strokes.pop();
+      drawPad(key);
+    }
+
+    function clearPad(key) {
+      pads[key].strokes = [];
+      drawPad(key);
+    }
+
+    function padUrl(key) {
+      if (!pads[key].strokes.length) return "";
+      var c = document.getElementById(key === "eng" ? "padEng" : "padCust");
+      return c ? c.toDataURL("image/png") : "";
+    }
+
+    function loadPadUrl(key, url) {
+      clearPad(key);
+      if (!url) return;
+      var id = key === "eng" ? "padEng" : "padCust";
+      var c = document.getElementById(id);
+      if (!c) return;
+      var img = new Image();
+      img.onload = function () {
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      };
+      img.src = url;
+    }
+
+    function loadArchive() {
+      try {
+        var raw = localStorage.getItem("fhc_certs_v5");
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveArchive(arr) {
+      try {
+        localStorage.setItem("fhc_certs_v5", JSON.stringify(arr));
+      } catch (e) {}
+      var cnt = document.getElementById("archCount");
+      if (cnt) cnt.textContent = String(arr.length);
+    }
+
+    function gatherCert() {
+      return {
+        id: state.certId || ("id_" + Date.now()),
+        certType: document.getElementById("certType").value,
+        certNo: document.getElementById("certNo").value,
+        outcome: document.getElementById("outcome").value,
+        issueDate: document.getElementById("issueDate").value,
+        dueDate: document.getElementById("dueDate").value,
+        tightness: document.getElementById("tightness").value,
+        clientName: document.getElementById("clientName").value,
+        clientPhone: document.getElementById("clientPhone").value,
+        clientAddr: document.getElementById("clientAddr").value,
+        siteAddr: document.getElementById("siteAddr").value,
+        sitePostcode: document.getElementById("sitePostcode").value,
+        contactName: document.getElementById("contactName").value,
+        coAlarm: document.getElementById("coAlarm").value,
+        smokeAlarm: document.getElementById("smokeAlarm").value,
+        analyser: document.getElementById("analyser").value,
+        notes: document.getElementById("notes").value,
+        engCompany: document.getElementById("engCompany").value,
+        engName: document.getElementById("engName").value,
+        engGasSafe: document.getElementById("engGasSafe").value,
+        engOftec: document.getElementById("engOftec").value,
+        engPhone: document.getElementById("engPhone").value,
+        engArea: document.getElementById("engArea").value,
+        apps: JSON.parse(JSON.stringify(state.apps)),
+        engSig: padUrl("eng"),
+        custSig: padUrl("cust"),
+        engStrokes: JSON.parse(JSON.stringify(pads.eng.strokes)),
+        custStrokes: JSON.parse(JSON.stringify(pads.cust.strokes))
+      };
+    }
+
+    function saveCert() {
+      var cert = gatherCert();
+      state.certId = cert.id;
+      var arr = loadArchive();
+      var idx = -1;
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].id === cert.id) { idx = i; break; }
+      }
+      if (idx >= 0) arr[idx] = cert;
+      else arr.unshift(cert);
+      saveArchive(arr);
+      renderArchive();
+      say("Saved " + cert.certNo);
+      return cert;
+    }
+
+    function renderArchive() {
+      var host = document.getElementById("archiveContainer");
+      if (!host) return;
+      var arr = loadArchive();
+      var q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+      var html = "";
+      for (var i = 0; i < arr.length; i++) {
+        var c = arr[i];
+        var hay = ((c.certNo || "") + " " + (c.clientName || "") + " " + (c.sitePostcode || "") + " " + (c.siteAddr || "")).toLowerCase();
+        if (q && hay.indexOf(q) === -1) continue;
+        html += '<div class="arch-card">';
+        html += "  <div><strong>" + esc(c.certNo) + "</strong> - " + esc(c.clientName || "No Client") + "<br/><small>" + esc(c.siteAddr || "") + " (" + esc(c.sitePostcode || "") + ") | " + esc(c.issueDate || "") + "</small></div>";
+        html += '  <div><button type="button" class="sm" onclick="editCert(\'' + esc(c.id) + '\')">Open</button> <button type="button" class="sm primary" onclick="pdfById(\'' + esc(c.id) + '\')">PDF</button> <button type="button" class="sm danger" onclick="delCert(\'' + esc(c.id) + '\')">Del</button></div>';
+        html += "</div>";
+      }
+      host.innerHTML = html || "<p>No saved records yet.</p>";
+    }
+
+    function editCert(id) {
+      var arr = loadArchive();
+      var c = null;
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].id === id) { c = arr[i]; break; }
+      }
+      if (!c) return;
+      state.certId = c.id;
+      document.getElementById("certType").value = c.certType || "";
+      document.getElementById("certNo").value = c.certNo || "";
+      document.getElementById("outcome").value = c.outcome || "";
+      document.getElementById("issueDate").value = c.issueDate || "";
+      document.getElementById("dueDate").value = c.dueDate || "";
+      document.getElementById("tightness").value = c.tightness || "";
+      document.getElementById("clientName").value = c.clientName || "";
+      document.getElementById("clientPhone").value = c.clientPhone || "";
+      document.getElementById("clientAddr").value = c.clientAddr || "";
+      document.getElementById("siteAddr").value = c.siteAddr || "";
+      document.getElementById("sitePostcode").value = c.sitePostcode || "";
+      document.getElementById("contactName").value = c.contactName || "";
+      document.getElementById("coAlarm").value = c.coAlarm || "";
+      document.getElementById("smokeAlarm").value = c.smokeAlarm || "";
+      document.getElementById("analyser").value = c.analyser || "";
+      document.getElementById("notes").value = c.notes || "";
+      if (c.engCompany) document.getElementById("engCompany").value = c.engCompany;
+      if (c.engName) document.getElementById("engName").value = c.engName;
+      if (c.engGasSafe) document.getElementById("engGasSafe").value = c.engGasSafe;
+      if (c.engOftec) document.getElementById("engOftec").value = c.engOftec;
+      if (c.engPhone) document.getElementById("engPhone").value = c.engPhone;
+      if (c.engArea) document.getElementById("engArea").value = c.engArea;
+      state.apps = (c.apps && c.apps.length) ? c.apps : [newAppliance()];
+      renderApps();
+      if (c.engStrokes && c.engStrokes.length) {
+        pads.eng.strokes = c.engStrokes;
+        drawPad("eng");
+      } else {
+        loadPadUrl("eng", c.engSig);
+      }
+      if (c.custStrokes && c.custStrokes.length) {
+        pads.cust.strokes = c.custStrokes;
+        drawPad("cust");
+      } else {
+        loadPadUrl("cust", c.custSig);
+      }
+      showTab("panelForm");
+      say("Loaded " + c.certNo);
+    }
+
+    function delCert(id) {
+      var arr = loadArchive().filter(function (x) { return x.id !== id; });
+      saveArchive(arr);
+      renderArchive();
+      say("Deleted record");
+    }
+
+    function pdfById(id) {
+      var arr = loadArchive();
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].id === id) { makePdfDownload(arr[i]); return; }
+      }
+    }
+
+    // Branded Preview matching the styled A4 PDF
+    function openPreview(cert) {
+      state.previewCert = cert;
+      var out = cert.outcome || "";
+      var badgeCls = out.indexOf("FAIL") === 0 ? "badge-fail" : (out.indexOf("Advisory") !== -1 ? "badge-warn" : "badge-pass");
+
+      var html = '<div class="cert-banner">';
+      html += '  <div>';
+      html += '    <h2>' + esc(cert.engCompany || "Frenchy's Heating and Cooling") + '</h2>';
+      html += '    <div class="sub">' + esc(cert.certType) + '</div>';
+      html += '    <div style="font-size:11px;color:#cde0e1;margin-top:4px;">Gas Safe: ' + esc(cert.engGasSafe || "N/A") + ' &bull; OFTEC/ID: ' + esc(cert.engOftec || "N/A") + (cert.engPhone ? ' &bull; ' + esc(cert.engPhone) : '') + '</div>';
+      html += '  </div>';
+      html += '  <div style="text-align:right;">';
+      html += '    <div style="font-size:13px;font-weight:bold;margin-bottom:4px;">Cert No: ' + esc(cert.certNo) + '</div>';
+      html += '    <span class="cert-badge ' + badgeCls + '">' + esc(out) + '</span>';
+      html += '  </div>';
+      html += '</div>';
+
+      html += '<div class="cert-sheet">';
+      html += '  <div class="cert-sec-hdr" style="margin-top:0;">Inspection &amp; Client / Property Details</div>';
+      html += '  <table class="cert-tbl">';
+      html += '    <tr><th>Inspection Date</th><td>' + esc(cert.issueDate) + '</td><th>Next Inspection Due</th><td><strong>' + esc(cert.dueDate) + '</strong></td></tr>';
+      html += '    <tr><th>Client / Landlord</th><td>' + esc(cert.clientName) + '</td><th>Phone / Email</th><td>' + esc(cert.clientPhone) + '</td></tr>';
+      html += '    <tr><th>Client Address</th><td>' + esc(cert.clientAddr) + '</td><th>Site Contact</th><td>' + esc(cert.contactName) + '</td></tr>';
+      html += '    <tr><th>Site Address</th><td colspan="3"><strong>' + esc(cert.siteAddr) + ' ' + esc(cert.sitePostcode) + '</strong></td></tr>';
+      html += '    <tr><th>System Tightness</th><td colspan="3">' + esc(cert.tightness) + '</td></tr>';
+      html += '  </table>';
+
+      html += '  <div class="cert-sec-hdr">Appliances &amp; High / Low Combustion Analysis</div>';
+      html += '  <table class="cert-tbl">';
+      html += '    <tr><th>#</th><th>Location &amp; Appliance</th><th>Serial / Pressure</th><th>High Rate (CO2 / CO / Ratio / Flue / Eff)</th><th>Low Rate (CO2 / CO / Ratio / Flue / Eff)</th><th>Safe</th></tr>';
+      for (var i = 0; i < cert.apps.length; i++) {
+        var a = cert.apps[i];
+        var hi = (a.hCo2 || "-") + "% / " + (a.hCo || "-") + "ppm / R:" + (a.hRatio || "-") + " / " + (a.hFlue || "-") + "C / " + (a.hEff || "-") + "%";
+        var lo = (a.lCo2 || "-") + "% / " + (a.lCo || "-") + "ppm / R:" + (a.lRatio || "-") + " / " + (a.lFlue || "-") + "C / " + (a.lEff || "-") + "%";
+        html += '    <tr>';
+        html += '      <td><strong>' + (i + 1) + '</strong></td>';
+        html += '      <td><strong>' + esc(a.kind) + '</strong><br/>' + esc(a.model) + '<br/><small>' + esc(a.loc) + '</small></td>';
+        html += '      <td>' + esc(a.serial || "-") + '<br/><small>' + esc(a.press || "-") + '</small></td>';
+        html += '      <td>' + esc(hi) + '</td>';
+        html += '      <td>' + esc(lo) + '</td>';
+        html += '      <td><strong>' + esc(a.safeUse) + '</strong></td>';
+        html += '    </tr>';
+      }
+      html += '  </table>';
+
+      html += '  <div class="cert-sec-hdr">Safety Alarms, Analyser &amp; Engineer Notes</div>';
+      html += '  <table class="cert-tbl">';
+      html += '    <tr><th>CO Alarm</th><td>' + esc(cert.coAlarm) + '</td><th>Smoke / Heat Alarm</th><td>' + esc(cert.smokeAlarm) + '</td><th>Analyser</th><td>' + esc(cert.analyser) + '</td></tr>';
+      html += '    <tr><th>Engineer Notes</th><td colspan="5">' + esc(cert.notes || "No defects or additional notes recorded.") + '</td></tr>';
+      html += '  </table>';
+
+      html += '  <div class="cert-sec-hdr">Engineer Declaration &amp; Signatures</div>';
+      html += '  <table class="cert-tbl">';
+      html += '    <tr><th style="width:50%;">Engineer: ' + esc(cert.engName || "Authorized Engineer") + ' (Gas Safe: ' + esc(cert.engGasSafe || "-") + ')</th><th style="width:50%;">Customer / Tenant Acknowledgement: ' + esc(cert.contactName || cert.clientName || "") + '</th></tr>';
+      html += '    <tr>';
+      html += '      <td style="height:75px;vertical-align:middle;">' + (cert.engSig ? '<img src="' + cert.engSig + '" style="max-height:62px;" />' : '<span style="color:#888;">Signed on file</span>') + '</td>';
+      html += '      <td style="height:75px;vertical-align:middle;">' + (cert.custSig ? '<img src="' + cert.custSig + '" style="max-height:62px;" />' : '<span style="color:#888;">Customer signature</span>') + '</td>';
+      html += '    </tr>';
+      html += '  </table>';
+      html += '</div>';
+
+      document.getElementById("previewArea").innerHTML = html;
+      document.getElementById("modalBg").className = "modal-bg open";
+    }
+
+    // Styled Multi-Section Vector A4 PDF Builder with Brand Colors, Borders, Tables & Vector Signatures
+    function pdfSafe(str) {
+      var out = "";
+      var s = String(str == null ? "" : str);
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        var code = s.charCodeAt(i);
+        if (ch === "\\" || ch === "(" || ch === ")") out += "\\" + ch;
+        else if (code >= 32 && code <= 126) out += ch;
+        else out += " ";
+      }
+      return out;
+    }
+
+    function wrapText(text, maxChars) {
+      var words = String(text || "").split(/\s+/);
+      var lines = [];
+      var cur = "";
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (!w) continue;
+        if (!cur) cur = w;
+        else if ((cur.length + 1 + w.length) <= maxChars) cur += " " + w;
+        else { lines.push(cur); cur = w; }
+      }
+      if (cur) lines.push(cur);
+      return lines.length ? lines : [""];
+    }
+
+    function makePdfDownload(cert) {
+      var nl = String.fromCharCode(10);
+      var ops = [];
+
+      // Colors (RGB 0..1)
+      var TEAL = "0.051 0.231 0.243";
+      var COPPER = "0.784 0.427 0.231";
+      var SAND = "0.957 0.753 0.584";
+      var TINT = "0.933 0.957 0.957";
+      var BORDER = "0.75 0.82 0.82";
+      var DARK = "0.10 0.17 0.18";
+      var MUTED = "0.35 0.43 0.44";
+      var WHITE = "1 1 1";
+
+      function rectFill(x, y, w, h, rgb) {
+        ops.push("q " + rgb + " rg " + x.toFixed(1) + " " + y.toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1) + " re f Q");
+      }
+      function rectStroke(x, y, w, h, rgb, lw) {
+        ops.push("q " + (lw || 0.7) + " w " + rgb + " RG " + x.toFixed(1) + " " + y.toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1) + " re S Q");
+      }
+      function drawText(x, y, txt, size, bold, rgb) {
+        var font = bold ? "/F2" : "/F1";
+        ops.push("BT " + (rgb || DARK) + " rg " + font + " " + size + " Tf " + x.toFixed(1) + " " + y.toFixed(1) + " Td (" + pdfSafe(txt) + ") Tj ET");
+      }
+      function secHeader(yTop, title) {
+        rectFill(30, yTop - 18, 535, 18, TEAL);
+        rectFill(30, yTop - 18, 4, 18, COPPER);
+        drawText(40, yTop - 13, title.toUpperCase(), 8.5, true, WHITE);
+        return yTop - 18;
+      }
+
+      // Page border frame
+      rectStroke(22, 22, 551, 798, BORDER, 0.8);
+
+      // Top Brand Header Banner (y: 742 to 812)
+      rectFill(30, 742, 535, 70, TEAL);
+      rectFill(30, 738, 535, 4, COPPER);
+
+      drawText(42, 790, (cert.engCompany || "Frenchy's Heating and Cooling").slice(0, 42), 15, true, WHITE);
+      drawText(42, 774, (cert.certType || "Gas & Heating Safety Certificate").slice(0, 56), 10, true, SAND);
+      var regLine = "Gas Safe: " + (cert.engGasSafe || "N/A") + "   |   OFTEC / ID: " + (cert.engOftec || "N/A") + (cert.engPhone ? "   |   " + cert.engPhone : "");
+      drawText(42, 756, regLine.slice(0, 82), 8, false, WHITE);
+
+      // Right-hand Cert No & Outcome Badge
+      drawText(422, 792, "CERT NO: " + (cert.certNo || ""), 9.5, true, WHITE);
+      var outStr = cert.outcome || "PASS - Safe to Use";
+      var badgeRgb = outStr.indexOf("FAIL") === 0 ? "0.66 0.13 0.13" : (outStr.indexOf("Advisory") !== -1 ? COPPER : "0.11 0.49 0.33");
+      rectFill(410, 756, 144, 22, badgeRgb);
+      drawText(416, 764, outStr.slice(0, 26), 8, true, WHITE);
+
+      var y = 728;
+
+      // Section 1: Inspection & Client / Property Grid
+      y = secHeader(y, "1. Inspection, Client & Property Details");
+
+      var rows = [
+        ["Inspection Date:", cert.issueDate || "-", "Next Due Date:", cert.dueDate || "-"],
+        ["Client / Landlord:", (cert.clientName || "-").slice(0, 32), "Phone / Email:", (cert.clientPhone || "-").slice(0, 30)],
+        ["Client Address:", (cert.clientAddr || "-").slice(0, 32), "Site Contact:", (cert.contactName || "-").slice(0, 30)],
+        ["Site Address:", ((cert.siteAddr || "-") + " " + (cert.sitePostcode || "")).slice(0, 72), "", ""],
+        ["Tightness / Pressure:", (cert.tightness || "-").slice(0, 72), "", ""]
+      ];
+
+      for (var r = 0; r < rows.length; r++) {
+        var rh = 18;
+        var rowY = y - rh;
+        if (rows[r][2] === "") {
+          rectFill(30, rowY, 115, rh, TINT);
+          rectStroke(30, rowY, 115, rh, BORDER, 0.5);
+          rectStroke(145, rowY, 420, rh, BORDER, 0.5);
+          drawText(36, rowY + 6, rows[r][0], 8, true, TEAL);
+          drawText(151, rowY + 6, rows[r][1], 8.5, true, DARK);
+        } else {
+          rectFill(30, rowY, 105, rh, TINT);
+          rectStroke(30, rowY, 105, rh, BORDER, 0.5);
+          rectStroke(135, rowY, 165, rh, BORDER, 0.5);
+          rectFill(300, rowY, 100, rh, TINT);
+          rectStroke(300, rowY, 100, rh, BORDER, 0.5);
+          rectStroke(400, rowY, 165, rh, BORDER, 0.5);
+          drawText(36, rowY + 6, rows[r][0], 8, true, TEAL);
+          drawText(140, rowY + 6, rows[r][1], 8, false, DARK);
+          drawText(306, rowY + 6, rows[r][2], 8, true, TEAL);
+          drawText(405, rowY + 6, rows[r][3], 8, (r === 0), DARK);
+        }
+        y = rowY;
+      }
+
+      y -= 10;
+
+      // Section 2: Appliances & High / Low Combustion Analysis Table
+      y = secHeader(y, "2. Appliances & High / Low Combustion Analysis");
+
+      // Table Header
+      var thH = 20;
+      rectFill(30, y - thH, 535, thH, TINT);
+      rectStroke(30, y - thH, 24, thH, BORDER, 0.5);
+      rectStroke(54, y - thH, 146, thH, BORDER, 0.5);
+      rectStroke(200, y - thH, 158, thH, BORDER, 0.5);
+      rectStroke(358, y - thH, 158, thH, BORDER, 0.5);
+      rectStroke(516, y - thH, 49, thH, BORDER, 0.5);
+      drawText(38, y - 13, "#", 8, true, TEAL);
+      drawText(60, y - 13, "Appliance / Location / Serial", 8, true, TEAL);
+      drawText(205, y - 13, "High Rate (CO2 / CO / Ratio / Flue / Eff)", 7.5, true, TEAL);
+      drawText(363, y - 13, "Low Rate (CO2 / CO / Ratio / Flue / Eff)", 7.5, true, TEAL);
+      drawText(524, y - 13, "Safe?", 8, true, TEAL);
+      y -= thH;
+
+      var apps = cert.apps || [];
+      for (var i = 0; i < apps.length; i++) {
+        if (y < 250) break;
+        var a = apps[i];
+        var appH = 34;
+        var ay = y - appH;
+        rectStroke(30, ay, 24, appH, BORDER, 0.5);
+        rectStroke(54, ay, 146, appH, BORDER, 0.5);
+        rectStroke(200, ay, 158, appH, BORDER, 0.5);
+        rectStroke(358, ay, 158, appH, BORDER, 0.5);
+        rectStroke(516, ay, 49, appH, BORDER, 0.5);
+
+        drawText(39, ay + 14, String(i + 1), 9, true, COPPER);
+        drawText(59, ay + 22, ((a.kind || "") + " - " + (a.model || "")).slice(0, 28), 8, true, DARK);
+        drawText(59, ay + 10, ("Loc: " + (a.loc || "-") + " | " + (a.press || a.serial || "-")).slice(0, 30), 7.5, false, MUTED);
+
+        var hi1 = "CO2: " + (a.hCo2 || "-") + "%   CO: " + (a.hCo || "-") + "ppm   R: " + (a.hRatio || "-");
+        var hi2 = "Flue: " + (a.hFlue || "-") + "C   Eff: " + (a.hEff || "-") + "%";
+        drawText(205, ay + 22, hi1.slice(0, 34), 7.5, false, DARK);
+        drawText(205, ay + 10, hi2.slice(0, 34), 7.5, false, MUTED);
+
+        var lo1 = "CO2: " + (a.lCo2 || "-") + "%   CO: " + (a.lCo || "-") + "ppm   R: " + (a.lRatio || "-");
+        var lo2 = "Flue: " + (a.lFlue || "-") + "C   Eff: " + (a.lEff || "-") + "%";
+        drawText(363, ay + 22, lo1.slice(0, 34), 7.5, false, DARK);
+        drawText(363, ay + 10, lo2.slice(0, 34), 7.5, false, MUTED);
+
+        var safeClr = (a.safeUse === "Yes") ? "0.11 0.49 0.33" : "0.66 0.13 0.13";
+        drawText(522, ay + 14, (a.safeUse || "Yes").slice(0, 8), 8, true, safeClr);
+        y = ay;
+      }
+
+      y -= 10;
+
+      // Section 3: Safety Alarms, Analyser & Engineer Notes
+      y = secHeader(y, "3. Safety Alarms, Analyser & Engineer Notes");
+
+      var alH = 18;
+      var alY = y - alH;
+      rectFill(30, alY, 65, alH, TINT); rectStroke(30, alY, 65, alH, BORDER, 0.5);
+      rectStroke(95, alY, 115, alH, BORDER, 0.5);
+      rectFill(210, alY, 75, alH, TINT); rectStroke(210, alY, 75, alH, BORDER, 0.5);
+      rectStroke(285, alY, 110, alH, BORDER, 0.5);
+      rectFill(395, alY, 60, alH, TINT); rectStroke(395, alY, 60, alH, BORDER, 0.5);
+      rectStroke(455, alY, 110, alH, BORDER, 0.5);
+
+      drawText(35, alY + 6, "CO Alarm:", 8, true, TEAL);
+      drawText(100, alY + 6, (cert.coAlarm || "-").slice(0, 22), 8, false, DARK);
+      drawText(215, alY + 6, "Smoke Alarm:", 8, true, TEAL);
+      drawText(290, alY + 6, (cert.smokeAlarm || "-").slice(0, 20), 8, false, DARK);
+      drawText(400, alY + 6, "Analyser:", 8, true, TEAL);
+      drawText(460, alY + 6, (cert.analyser || "-").slice(0, 20), 8, false, DARK);
+      y = alY;
+
+      var noteLines = wrapText(cert.notes || "No defects or additional notes recorded.", 95).slice(0, 4);
+      var noteH = Math.max(44, noteLines.length * 12 + 12);
+      var noteY = y - noteH;
+      rectFill(30, noteY, 95, noteH, TINT);
+      rectStroke(30, noteY, 95, noteH, BORDER, 0.5);
+      rectStroke(125, noteY, 440, noteH, BORDER, 0.5);
+      drawText(36, noteY + noteH - 14, "Engineer Notes:", 8, true, TEAL);
+      for (var n = 0; n < noteLines.length; n++) {
+        drawText(131, noteY + noteH - 14 - (n * 12), noteLines[n], 8, false, DARK);
+      }
+      y = noteY - 10;
+
+      // Section 4: Declaration & Vector Signatures
+      y = secHeader(y, "4. Engineer Declaration & Signatures");
+
+      var sigHdrH = 18;
+      var sigHdrY = y - sigHdrH;
+      rectFill(30, sigHdrY, 267.5, sigHdrH, TINT);
+      rectStroke(30, sigHdrY, 267.5, sigHdrH, BORDER, 0.5);
+      rectFill(297.5, sigHdrY, 267.5, sigHdrH, TINT);
+      rectStroke(297.5, sigHdrY, 267.5, sigHdrH, BORDER, 0.5);
+      drawText(36, sigHdrY + 6, ("Engineer: " + (cert.engName || "Authorized Engineer") + " (GS: " + (cert.engGasSafe || "-") + ")").slice(0, 48), 8, true, TEAL);
+      drawText(303, sigHdrY + 6, ("Customer / Site Contact: " + (cert.contactName || cert.clientName || "-")).slice(0, 48), 8, true, TEAL);
+      y = sigHdrY;
+
+      var sigBoxH = 68;
+      var sigBoxY = y - sigBoxH;
+      rectStroke(30, sigBoxY, 267.5, sigBoxH, BORDER, 0.5);
+      rectStroke(297.5, sigBoxY, 267.5, sigBoxH, BORDER, 0.5);
+
+      // Render vector signature strokes directly into PDF boxes
+      function drawVectorSig(strokes, boxX, boxY, boxW, boxH) {
+        if (!strokes || !strokes.length) return false;
+        var hasPts = false;
+        ops.push("q 1.6 w 1 J 1 j " + TEAL + " RG");
+        for (var s = 0; s < strokes.length; s++) {
+          var pts = strokes[s];
+          if (!pts || !pts.length) continue;
+          hasPts = true;
+          var x0 = boxX + 10 + (Math.max(0, Math.min(400, pts[0].x)) / 400) * (boxW - 20);
+          var y0 = boxY + boxH - 8 - (Math.max(0, Math.min(140, pts[0].y)) / 140) * (boxH - 18);
+          ops.push(x0.toFixed(1) + " " + y0.toFixed(1) + " m");
+          for (var p = 1; p < pts.length; p++) {
+            var xp = boxX + 10 + (Math.max(0, Math.min(400, pts[p].x)) / 400) * (boxW - 20);
+            var yp = boxY + boxH - 8 - (Math.max(0, Math.min(140, pts[p].y)) / 140) * (boxH - 18);
+            ops.push(xp.toFixed(1) + " " + yp.toFixed(1) + " l");
+          }
+          ops.push("S");
+        }
+        ops.push("Q");
+        return hasPts;
+      }
+
+      var drewEng = drawVectorSig(cert.engStrokes, 30, sigBoxY, 267.5, sigBoxH);
+      if (!drewEng) {
+        drawText(38, sigBoxY + 30, cert.engSig ? "[Engineer Signature Recorded]" : "Signature: ___________________________", 8.5, false, MUTED);
+      }
+      var drewCust = drawVectorSig(cert.custStrokes, 297.5, sigBoxY, 267.5, sigBoxH);
+      if (!drewCust) {
+        drawText(305, sigBoxY + 30, cert.custSig ? "[Customer Signature Recorded]" : "Signature: ___________________________", 8.5, false, MUTED);
+      }
+
+      // Footer
+      rectFill(30, 30, 535, 18, TINT);
+      drawText(38, 36, ((cert.engCompany || "Frenchy's Heating and Cooling") + (cert.engArea ? " - " + cert.engArea : "") + " | Issued " + (cert.issueDate || "")).slice(0, 92), 7.5, false, MUTED);
+
+      var stream = ops.join(nl);
+      var objs = [
+        "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
+        "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj",
+        "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj",
+        "4 0 obj << /Length " + stream.length + " >> stream" + nl + stream + nl + "endstream endobj",
+        "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj",
+        "6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj"
+      ];
+      var pdf = "%PDF-1.4" + nl;
+      var pos = [0];
+      for (var k = 0; k < objs.length; k++) {
+        pos.push(pdf.length);
+        pdf += objs[k] + nl;
+      }
+      var xref = pdf.length;
+      pdf += "xref" + nl + "0 " + (objs.length + 1) + nl + "0000000000 65535 f " + nl;
+      for (var m = 1; m < pos.length; m++) {
+        pdf += String(pos[m]).padStart(10, "0") + " 00000 n " + nl;
+      }
+      pdf += "trailer << /Size " + (objs.length + 1) + " /Root 1 0 R >>" + nl + "startxref" + nl + xref + nl + "%%EOF";
+
+      var blob = new Blob([pdf], { type: "application/pdf" });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = "Frenchys-" + (cert.certNo || "Certificate") + ".pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      say("Styled PDF downloaded");
+    }
+
+    function showTab(panelId) {
+      var panels = ["panelForm", "panelArchive", "panelEngineer"];
+      var btns = ["tabBtnForm", "tabBtnArchive", "tabBtnEngineer"];
+      for (var i = 0; i < panels.length; i++) {
+        var p = document.getElementById(panels[i]);
+        var b = document.getElementById(btns[i]);
+        if (p) p.className = (panels[i] === panelId) ? "panel active" : "panel";
+        if (b) b.className = (panels[i] === panelId) ? "tab-btn active" : "tab-btn";
+      }
+      if (panelId === "panelArchive") renderArchive();
+    }
+
+    function resetBlank() {
+      state.certId = null;
+      document.getElementById("certNo").value = makeCertNo();
+      var td = todayIso();
+      document.getElementById("issueDate").value = td;
+      document.getElementById("dueDate").value = plusOneYear(td);
+      document.getElementById("clientName").value = "";
+      document.getElementById("clientPhone").value = "";
+      document.getElementById("clientAddr").value = "";
+      document.getElementById("siteAddr").value = "";
+      document.getElementById("sitePostcode").value = "";
+      document.getElementById("contactName").value = "";
+      document.getElementById("notes").value = "";
+      state.apps = [newAppliance()];
+      renderApps();
+      clearPad("eng");
+      clearPad("cust");
+      say("Blank certificate ready");
+    }
+
+    document.getElementById("tabBtnForm").onclick = function () { showTab("panelForm"); };
+    document.getElementById("tabBtnArchive").onclick = function () { showTab("panelArchive"); };
+    document.getElementById("tabBtnEngineer").onclick = function () { showTab("panelEngineer"); };
+    document.getElementById("addAppBtn").onclick = addAppliance;
+    document.getElementById("resetBtn").onclick = resetBlank;
+    document.getElementById("copyAddrBtn").onclick = function () {
+      document.getElementById("siteAddr").value = document.getElementById("clientAddr").value;
+      say("Copied address to site");
+    };
+    document.getElementById("issueDate").onchange = function () {
+      document.getElementById("dueDate").value = plusOneYear(this.value);
+    };
+    document.getElementById("undoEng").onclick = function () { undoPad("eng"); };
+    document.getElementById("clearEng").onclick = function () { clearPad("eng"); };
+    document.getElementById("undoCust").onclick = function () { undoPad("cust"); };
+    document.getElementById("clearCust").onclick = function () { clearPad("cust"); };
+    document.getElementById("saveBtn").onclick = saveCert;
+    document.getElementById("previewBtn").onclick = function () { openPreview(gatherCert()); };
+    document.getElementById("pdfBtn").onclick = function () { makePdfDownload(saveCert()); };
+    document.getElementById("modalPdfBtn").onclick = function () {
+      if (state.previewCert) makePdfDownload(state.previewCert);
+    };
+    document.getElementById("modalPrintBtn").onclick = function () { window.print(); };
+    document.getElementById("modalCloseBtn").onclick = function () {
+      document.getElementById("modalBg").className = "modal-bg";
+    };
+    document.getElementById("searchBox").oninput = renderArchive;
+    document.getElementById("saveEngBtn").onclick = function () {
+      try {
+        localStorage.setItem("fhc_eng_v5", JSON.stringify({
+          engCompany: document.getElementById("engCompany").value,
+          engName: document.getElementById("engName").value,
+          engGasSafe: document.getElementById("engGasSafe").value,
+          engOftec: document.getElementById("engOftec").value,
+          engPhone: document.getElementById("engPhone").value,
+          engArea: document.getElementById("engArea").value
+        }));
+        say("Engineer details saved");
+      } catch (e) {}
+    };
+
+    try {
+      var savedEng = JSON.parse(localStorage.getItem("fhc_eng_v5") || "{}");
+      if (savedEng.engCompany) document.getElementById("engCompany").value = savedEng.engCompany;
+      if (savedEng.engName) document.getElementById("engName").value = savedEng.engName;
+      if (savedEng.engGasSafe) document.getElementById("engGasSafe").value = savedEng.engGasSafe;
+      if (savedEng.engOftec) document.getElementById("engOftec").value = savedEng.engOftec;
+      if (savedEng.engPhone) document.getElementById("engPhone").value = savedEng.engPhone;
+      if (savedEng.engArea) document.getElementById("engArea").value = savedEng.engArea;
+    } catch (e) {}
+
+    document.getElementById("certNo").value = makeCertNo();
+    var startDate = todayIso();
+    document.getElementById("issueDate").value = startDate;
+    document.getElementById("dueDate").value = plusOneYear(startDate);
+    state.apps = [newAppliance()];
+    renderApps();
+    initPad("eng", "padEng");
+    initPad("cust", "padCust");
+    renderArchive();
+    document.getElementById("bootBadge").textContent = "v6 Ready";
+    say("v6 Ready. Styled branded PDF & preview enabled.");
+  </script>
+</body>
+</html>
