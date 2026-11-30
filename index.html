@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d3b3e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Frenchy's Certs" />
+  <title>Frenchy's Heating & Cooling | Compliance & Certification</title>
+  <style>
+    :root {
+      --teal-dark: #072224;
+      --teal-main: #0d3b3e;
+      --teal-mid: #134e52;
+      --teal-light: #1c6b70;
+      --copper: #c86d3b;
+      --copper-light: #e08653;
+      --bronze: #8f5329;
+      --bg: #081c1e;
+      --card: #0f2c2f;
+      --card-alt: #13363a;
+      --border: #235358;
+      --text: #f3f7f7;
+      --muted: #9eb8ba;
+      --success: #2ea87e;
+      --warn: #e09f3e;
+      --danger: #d9534f;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 96px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal-main));
+      border-bottom: 2px solid var(--copper);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--copper-light), var(--bronze));
+      border: 2px solid #f4c095;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .brand-title span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--copper-light);
+      font-weight: 600;
+    }
+
+    .badge-status {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(46, 168, 126, 0.16);
+      border: 1px solid var(--success);
+      color: #8ce9c6;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    #installBanner {
+      display: none;
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+    }
+
+    .install-card {
+      background: linear-gradient(90deg, rgba(200, 109, 59, 0.22), rgba(19, 78, 82, 0.6));
+      border: 1px solid var(--copper);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .nav-tabs {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--copper), var(--bronze));
+      color: #fff;
+      border-color: #f4c095;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 14px auto;
+      padding: 0 14px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--copper-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .combustion-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      background: var(--teal-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px 11px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--copper), var(--bronze));
+      color: #fff;
+      border-color: #f4c095;
+    }
+
+    .btn-teal {
+      background: var(--teal-light);
+      color: #fff;
+      border-color: #368f95;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(217, 83, 79, 0.18);
+      color: #ff9c99;
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .appliance-item {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--copper);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .appliance-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .appliance-title {
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.94rem;
+    }
+
+    .combustion-wrapper {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 740px) {
+      .combustion-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .combustion-box {
+      background: rgba(7, 34, 36, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px;
+    }
+
+    .combustion-box.high-fire {
+      border-top: 3px solid var(--copper-light);
+    }
+
+    .combustion-box.low-fire {
+      border-top: 3px solid #3fa7ad;
+    }
+
+    .combustion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .combustion-header span {
+      font-size: 0.79rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .high-fire .combustion-header span {
+      color: var(--copper-light);
+    }
+
+    .low-fire .combustion-header span {
+      color: #6fd3d8;
+    }
+
+    .ratio-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .ratio-pill.ok {
+      background: rgba(46, 168, 126, 0.2);
+      color: #8ce9c6;
+      border: 1px solid var(--success);
+    }
+
+    .ratio-pill.warn {
+      background: rgba(224, 159, 62, 0.2);
+      color: #ffd085;
+      border: 1px solid var(--warn);
+    }
+
+    .ratio-pill.danger {
+      background: rgba(217, 83, 79, 0.22);
+      color: #ff9c99;
+      border: 1px solid var(--danger);
+    }
+
+    .combustion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .combustion-extra {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ratio-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .ratio-reset {
+      position: absolute;
+      right: 5px;
+      background: var(--teal-mid);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.65rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .checks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sig-box {
+      background: #ffffff;
+      border: 2px solid var(--copper);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      height: 145px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sig-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eef3f3;
+      padding: 6px 10px;
+      border-top: 1px solid #cfdadb;
+      color: #1c3537;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(7, 34, 36, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 45;
+    }
+
+    .bottom-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-inner .btn {
+      flex: 1;
+      min-width: 105px;
+    }
+
+    .archive-item {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .archive-meta h4 {
+      margin: 0 0 3px;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .archive-meta p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .archive-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 100;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: block;
+    }
+
+    .modal-sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .modal-toolbar {
+      background: var(--teal-dark);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #certificateDocument {
+      background: #ffffff;
+      color: #162224;
+      padding: 24px 28px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .cert-doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #c86d3b;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cert-doc-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cert-doc-brand h1 {
+      margin: 0;
+      font-size: 19px;
+      color: #0d3b3e;
+    }
+
+    .cert-doc-brand p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #4b6365;
+    }
+
+    .cert-doc-badge {
+      text-align: right;
+    }
+
+    .cert-doc-badge .doc-type {
+      background: #0d3b3e;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    .cert-doc-badge .doc-num {
+      margin-top: 4px;
+      font-weight: 700;
+      color: #8f5329;
+      font-size: 12px;
+    }
+
+    .cert-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cert-box {
+      border: 1px solid #cbd5d6;
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: #f8fbfb;
+    }
+
+    .cert-box h3 {
+      margin: 0 0 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #0d3b3e;
+      border-bottom: 1px solid #d9e3e4;
+      padding-bottom: 3px;
+    }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+      font-size: 11px;
+    }
+
+    .cert-row span:first-child {
+      color: #526769;
+      font-weight: 600;
+    }
+
+    .cert-row span:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .cert-appliance-block {
+      border: 1px solid #b8c7c9;
+      border-left: 4px solid #c86d3b;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cert-app-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: #0d3b3e;
+      border-bottom: 1px solid #dce5e6;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    .cert-table th, .cert-table td {
+      border: 1px solid #cbd5d6;
+      padding: 5px 7px;
+      text-align: left;
+    }
+
+    .cert-table th {
+      background: #eaf1f1;
+      color: #0d3b3e;
+      font-weight: 700;
+    }
+
+    .cert-sigs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .cert-sig-card {
+      border: 1px solid #cbd5d6;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fafafa;
+    }
+
+    .cert-sig-card img {
+      max-height: 62px;
+      max-width: 100%;
+      display: block;
+      margin: 4px 0;
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      background: var(--teal-main);
+      border: 1px solid var(--copper-light);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .app-header, #installBanner, .nav-tabs, .container, .bottom-bar, .modal-toolbar, .toast { display: none !important; }
+      .modal-backdrop { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      .modal-sheet { box-shadow: none !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+            <path d="M16 24C12 12 16 6 22 10L26 20" fill="#2b211c" stroke="#fff" stroke-width="2"/>
+            <path d="M48 24C52 12 48 6 42 10L38 20" fill="#2b211c" stroke="#fff" stroke-width="2"/>
+            <ellipse cx="32" cy="36" rx="18" ry="16" fill="#3a2d27" stroke="#fff" stroke-width="2"/>
+            <ellipse cx="32" cy="41" rx="11" ry="8" fill="#d9b38c"/>
+            <circle cx="25" cy="32" r="2.6" fill="#fff"/>
+            <circle cx="39" cy="32" r="2.6" fill="#fff"/>
+            <circle cx="25.5" cy="32" r="1.3" fill="#111"/>
+            <circle cx="38.5" cy="32" r="1.3" fill="#111"/>
+            <ellipse cx="32" cy="38" rx="4" ry="2.6" fill="#111"/>
+            <path d="M27 44Q32 47 37 44" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Frenchy's Heating &amp; Cooling</h1>
+          <span>Gas Safe &bull; LPG &bull; OFTEC Digital Certification</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="pwaStatusBadge" class="badge-status">Ready v4</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="installBanner">
+    <div class="install-card">
+      <div>
+        <strong>Install Frenchy's Certs App</strong><br />
+        <span style="color: var(--muted); font-size: 0.78rem;">Add to your Android/iOS home screen for full-screen field use.</span>
+      </div>
+      <button type="button" id="installBtn" class="btn btn-primary btn-sm">Install App</button>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="formTab">New Certificate</button>
+    <button type="button" class="tab-btn" data-tab="archiveTab">Saved Archive (<span id="archiveCount">0</span>)</button>
+    <button type="button" class="tab-btn" data-tab="engineerTab">Engineer &amp; Backup</button>
+  </nav>
+
+  <main class="container">
+    <section id="formTab" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2>1. Certificate Type &amp; Dates</h2>
+          <button type="button" id="newBlankBtn" class="btn btn-outline btn-sm">+ Reset Blank</button>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="certType">Certificate Standard</label>
+            <select id="certType">
+              <option value="CP12 / Domestic Landlord Gas Safety Record">CP12 / Domestic Gas Safety (LGSR)</option>
+              <option value="CP14 / Commercial Gas Safety Record">CP14 / Commercial Gas Safety</option>
+              <option value="CP15 / Commercial Catering Inspection">CP15 / Commercial Catering</option>
+              <option value="CP16 & CP17 / Commercial Testing & Purging">CP16 &amp; CP17 / Testing &amp; Purging</option>
+              <option value="LPG Gas Safety Record (Park Home / Leisure / Bulk)">LPG Safety Record</option>
+              <option value="OFTEC CD/11 Oil Firing Servicing & Commissioning">OFTEC CD/11 Oil Service Report</option>
+              <option value="Gas Breakdown / Service & Combustion Report">Service &amp; Combustion Analysis Report</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="certNumber">Certificate / Job No.</label>
+            <input type="text" id="certNumber" />
+          </div>
+          <div class="field">
+            <label for="overallOutcome">Overall Inspection Outcome</label>
+            <select id="overallOutcome">
+              <option value="PASS - Safe to Use">PASS - Safe to Use</option>
+              <option value="PASS - Advisory / Remedial Recommended">PASS - Advisory Noted</option>
+              <option value="FAIL - At Risk (AR) - Isolated with Permission">FAIL - At Risk (AR)</option>
+              <option value="FAIL - Immediately Dangerous (ID) - Disconnected">FAIL - Immediately Dangerous (ID)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="field">
+            <label for="issueDate">Inspection / Issue Date</label>
+            <input type="date" id="issueDate" />
+          </div>
+          <div class="field">
+            <label for="nextDueDate">Next Service / Safety Due (+12 Months)</label>
+            <input type="date" id="nextDueDate" />
+          </div>
+          <div class="field">
+            <label for="gasTightness">Gas Tightness / Let-By &amp; Working Pressure</label>
+            <select id="gasTightness">
+              <option value="Pass - Tightness Satisfactory (21 mbar)">Pass - Tightness OK (21 mbar NG)</option>
+              <option value="Pass - Tightness Satisfactory (37 mbar LPG)">Pass - Tightness OK (37 mbar LPG)</option>
+              <option value="Pass - Oil Line Pressure & Filter Checked">Pass - Oil Line &amp; Filter OK</option>
+              <option value="Fail - Drop Detected / Isolated">Fail - Drop Detected / Isolated</option>
+              <option value="N/A - Single Appliance / Commercial Sub-meter">N/A</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>2. Client &amp; Site Information</h2>
+          <button type="button" id="copyClientToSiteBtn" class="btn btn-outline btn-sm">Same Site Address</button>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="clientName">Landlord / Client / Business Name</label>
+            <input type="text" id="clientName" placeholder="e.g. Oakwood Care Home / Mr J. Smith" />
+          </div>
+          <div class="field">
+            <label for="clientContact">Client Phone / Email</label>
+            <input type="text" id="clientContact" placeholder="e.g. 07700 900123 / client@email.co.uk" />
+          </div>
+          <div class="field">
+            <label for="clientAddress">Client Billing Address</label>
+            <input type="text" id="clientAddress" placeholder="Street, Town, County" />
+          </div>
+          <div class="field">
+            <label for="siteAddress">Installation / Property Address</label>
+            <input type="text" id="siteAddress" placeholder="Site Street, Town (East Anglia / Essex)" />
+          </div>
+          <div class="field">
+            <label for="sitePostcode">Site Postcode (Used in PDF Filename)</label>
+            <input type="text" id="sitePostcode" placeholder="e.g. IP1 2AB" />
+          </div>
+          <div class="field">
+            <label for="tenantName">Tenant / Site Contact Name</label>
+            <input type="text" id="tenantName" placeholder="On-site contact or tenant name" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>3. Appliances &amp; High / Low Combustion Analysis</h2>
+          <button type="button" id="addApplianceBtn" class="btn btn-primary btn-sm">+ Add Appliance</button>
+        </div>
+        <div id="appliancesList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>4. Safety Alarms, Defects &amp; Engineer Notes</h2>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="coAlarmFitted">CO Alarm Fitted &amp; Tested?</label>
+            <select id="coAlarmFitted">
+              <option value="Yes - Tested & Audible">Yes - Tested &amp; Audible</option>
+              <option value="No - Advised Customer to Fit">No - Advised Customer</option>
+              <option value="N/A - Commercial Plant Room">N/A - Commercial Plant</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="smokeAlarmFitted">Smoke / Heat Alarm Checked?</label>
+            <select id="smokeAlarmFitted">
+              <option value="Yes - Operational">Yes - Operational</option>
+              <option value="No - Not Present">No - Not Present</option>
+              <option value="N/A">N/A</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="flueAnalyserModel">Flue Gas Analyser &amp; Cal Due</label>
+            <input type="text" id="flueAnalyserModel" value="Anton Sprint Pro2" />
+          </div>
+        </div>
+        <div class="field" style="margin-top: 12px;">
+          <label for="defectsNotes">Defects Identified, Warning Notices Issued &amp; Remedial Actions</label>
+          <textarea id="defectsNotes" placeholder="Record any AR/ID warning notice numbers, magnetic filter cleaning, burner pressure adjustments, or advisory notes..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>5. Engineer &amp; Customer Signatures</h2>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="display:block; margin-bottom:6px;">Engineer Signature</label>
+            <div class="sig-box">
+              <canvas id="engSigCanvas" class="sig-canvas"></canvas>
+              <div class="sig-actions">
+                <span>Draw signature above</span>
+                <div>
+                  <button type="button" id="engUndoBtn" class="btn btn-outline btn-sm">Undo</button>
+                  <button type="button" id="engClearBtn" class="btn btn-outline btn-sm">Clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label style="display:block; margin-bottom:6px;">Customer / Responsible Person Signature</label>
+            <div class="sig-box">
+              <canvas id="custSigCanvas" class="sig-canvas"></canvas>
+              <div class="sig-actions">
+                <span>Draw signature above</span>
+                <div>
+                  <button type="button" id="custUndoBtn" class="btn btn-outline btn-sm">Undo</button>
+                  <button type="button" id="custClearBtn" class="btn btn-outline btn-sm">Clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="archiveTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Saved Certificates (Offline Device Storage)</h2>
+        </div>
+        <div class="field" style="margin-bottom: 12px;">
+          <input type="search" id="archiveSearch" placeholder="Search by client name, postcode, cert number, or appliance..." />
+        </div>
+        <div id="archiveList"></div>
+      </div>
+    </section>
+
+    <section id="engineerTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Company &amp; Engineer Registration Details</h2>
+          <button type="button" id="saveProfileBtn" class="btn btn-primary btn-sm">Save Defaults</button>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="profCompany">Trading Name</label>
+            <input type="text" id="profCompany" value="Frenchy's Heating and Cooling" />
+          </div>
+          <div class="field">
+            <label for="profEngineer">Lead Engineer Name</label>
+            <input type="text" id="profEngineer" placeholder="Your Full Name" />
+          </div>
+          <div class="field">
+            <label for="profGasSafe">Gas Safe Registration No.</label>
+            <input type="text" id="profGasSafe" placeholder="e.g. 123456" />
+          </div>
+          <div class="field">
+            <label for="profIdCard">Engineer ID Card Serial No.</label>
+            <input type="text" id="profIdCard" placeholder="e.g. 9876543" />
+          </div>
+          <div class="field">
+            <label for="profOftec">OFTEC Registration No.</label>
+            <input type="text" id="profOftec" placeholder="e.g. C12345" />
+          </div>
+          <div class="field">
+            <label for="profPhone">Business Phone &amp; Email</label>
+            <input type="text" id="profPhone" placeholder="Phone / info@frenchysheating.co.uk" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Offline Archive Backup &amp; Restore (JSON)</h2>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-top: 0;">
+          Export all saved certificates to a local backup file or restore them onto another device.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="exportJsonBtn" class="btn btn-teal">Export JSON Backup</button>
+          <label class="btn btn-outline" style="cursor: pointer;">
+            Import JSON Backup
+            <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" id="saveCertBtn" class="btn btn-teal">Save Record</button>
+      <button type="button" id="previewCertBtn" class="btn btn-outline">Preview</button>
+      <button type="button" id="downloadPdfBtn" class="btn btn-primary">Download PDF</button>
+    </div>
+  </div>
+
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-toolbar">
+        <strong>Certificate Preview</strong>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="modalDownloadPdfBtn" class="btn btn-primary btn-sm">Save PDF to Device</button>
+          <button type="button" id="modalSharePdfBtn" class="btn btn-teal btn-sm" style="display: none;">Share PDF</button>
+          <button type="button" id="modalPrintBtn" class="btn btn-outline btn-sm" style="color:#fff; border-color:#4b7f83;">Print</button>
+          <button type="button" id="closeModalBtn" class="btn btn-danger btn-sm">Close</button>
+        </div>
+      </div>
+      <div id="certificateDocument"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function showToast(msg) {
+        var t = document.getElementById("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        if (t._timer) clearTimeout(t._timer);
+        t._timer = setTimeout(function () {
+          t.classList.remove("show");
+        }, 3200);
+      }
+
+      window.addEventListener("error", function (ev) {
+        showToast("Script notice: " + (ev && ev.message ? ev.message : "Error"));
+      });
+
+      function loadScriptAsync(src, onload) {
+        var s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        if (onload) s.onload = onload;
+        document.head.appendChild(s);
+      }
+
+      // Unregister any stale service workers from earlier versions so cached broken code cannot stick
+      if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          for (var i = 0; i < regs.length; i++) {
+            regs[i].unregister().catch(function () {});
+          }
+        }).catch(function () {});
+      }
+
+      var STORAGE_KEY_CERTS = "frenchys_certs_archive_v4";
+      var STORAGE_KEY_PROFILE = "frenchys_engineer_profile_v4";
+
+      var currentCertId = null;
+      var appliances = [];
+      var activePreviewCert = null;
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function generateCertNumber() {
+        var now = new Date();
+        var y = String(now.getFullYear()).slice(-2);
+        var m = String(now.getMonth() + 1).padStart(2, "0");
+        var d = String(now.getDate()).padStart(2, "0");
+        var rand = Math.floor(100 + Math.random() * 900);
+        return "FHC-" + y + m + d + "-" + rand;
+      }
+
+      function updateNextDueDate(issueIso) {
+        if (!issueIso) return;
+        var parts = issueIso.split("-");
+        if (parts.length !== 3) return;
+        var year = parseInt(parts[0], 10) + 1;
+        document.getElementById("nextDueDate").value = year + "-" + parts[1] + "-" + parts[2];
+      }
+
+      function setDefaultDates() {
+        var today = new Date();
+        var y = today.getFullYear();
+        var m = String(today.getMonth() + 1).padStart(2, "0");
+        var d = String(today.getDate()).padStart(2, "0");
+        var iso = y + "-" + m + "-" + d;
+        document.getElementById("issueDate").value = iso;
+        updateNextDueDate(iso);
+      }
+
+      function createEmptyAppliance() {
+        return {
+          id: "app_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          location: "",
+          makeModel: "",
+          applianceType: "Combi Boiler",
+          flueType: "Room Sealed (Fanned)",
+          serialGc: "",
+          operatingPressure: "",
+          heatInputKw: "",
+          safetyDeviceOp: "Pass",
+          ventilationSatisfactory: "Pass",
+          flueFlowSpillage: "Pass",
+          flameBurnerOk: "Pass",
+          applianceSafeToUse: "Yes",
+          highCo2: "",
+          highCoPpm: "",
+          highRatio: "",
+          highRatioManual: false,
+          highFlueTemp: "",
+          highEfficiency: "",
+          lowCo2: "",
+          lowCoPpm: "",
+          lowRatio: "",
+          lowRatioManual: false,
+          lowFlueTemp: "",
+          lowEfficiency: ""
+        };
+      }
+
+      function calculateRatio(co2Val, coPpmVal) {
+        var co2 = parseFloat(co2Val);
+        var co = parseFloat(coPpmVal);
+        if (!isFinite(co2) || co2 <= 0 || !isFinite(co) || co < 0) return "";
+        return ((co / 10000) / co2).toFixed(4);
+      }
+
+      function getRatioStatus(ratioStr) {
+        var r = parseFloat(ratioStr);
+        if (!isFinite(r)) return { cls: "", label: "Ratio Auto" };
+        if (r < 0.004) return { cls: "ok", label: "Normal (<0.0040)" };
+        if (r <= 0.008) return { cls: "warn", label: "Check (0.0040-0.0080)" };
+        return { cls: "danger", label: "Action (>0.0080)" };
+      }
+
+      function buildOptions(opts, selectedVal) {
+        return opts.map(function (o) {
+          var sel = o === selectedVal ? " selected" : "";
+          return '<option value="' + escapeHtml(o) + '"' + sel + ">" + escapeHtml(o) + "</option>";
+        }).join("");
+      }
+
+      function renderAppliances() {
+        var container = document.getElementById("appliancesList");
+        var html = "";
+        var appTypes = [
+          "Combi Boiler",
+          "System Boiler",
+          "Regular / Heat Only Boiler",
+          "Commercial Modular Boiler",
+          "Warm Air Heater",
+          "Unvented Cylinder / Water Heater",
+          "Gas Fire / Cooker / Range",
+          "Oil Pressure Jet Boiler",
+          "ASHP / Hybrid Unit"
+        ];
+        var flueTypes = [
+          "Room Sealed (Fanned)",
+          "Open Flue (Natural Draught)",
+          "Balanced Flue",
+          "Flueless",
+          "Conventional / Oil Flue"
+        ];
+        var passFail = ["Pass", "Fail", "N/A"];
+        var safeOpts = ["Yes", "No - AR", "No - ID"];
+
+        for (var idx = 0; idx < appliances.length; idx++) {
+          var app = appliances[idx];
+          var highStatus = getRatioStatus(app.highRatio);
+          var lowStatus = getRatioStatus(app.lowRatio);
+
+          html += '<div class="appliance-item" data-app-index="' + idx + '">';
+          html += '  <div class="appliance-top">';
+          html += '    <span class="appliance-title">Appliance #' + (idx + 1) + (app.makeModel ? " — " + escapeHtml(app.makeModel) : "") + "</span>";
+          html += '    <div style="display:flex; gap:6px;">';
+          html += '      <button type="button" class="btn btn-outline btn-sm app-dup-btn" data-idx="' + idx + '">Duplicate</button>';
+          if (appliances.length > 1) {
+            html += '      <button type="button" class="btn btn-danger btn-sm app-del-btn" data-idx="' + idx + '">Remove</button>';
+          }
+          html += "    </div>";
+          html += "  </div>";
+
+          html += '  <div class="grid-3">';
+          html += '    <div class="field"><label>Location</label><input type="text" data-idx="' + idx + '" data-field="location" value="' + escapeHtml(app.location) + '" placeholder="e.g. Kitchen / Plant Room" /></div>';
+          html += '    <div class="field"><label>Make &amp; Model</label><input type="text" data-idx="' + idx + '" data-field="makeModel" value="' + escapeHtml(app.makeModel) + '" placeholder="e.g. Worcester Greenstar 30i" /></div>';
+          html += '    <div class="field"><label>Appliance Type</label><select data-idx="' + idx + '" data-field="applianceType">' + buildOptions(appTypes, app.applianceType) + "</select></div>";
+          html += "  </div>";
+
+          html += '  <div class="grid-4" style="margin-top:10px;">';
+          html += '    <div class="field"><label>Flue Type</label><select data-idx="' + idx + '" data-field="flueType">' + buildOptions(flueTypes, app.flueType) + "</select></div>";
+          html += '    <div class="field"><label>Serial / GC Number</label><input type="text" data-idx="' + idx + '" data-field="serialGc" value="' + escapeHtml(app.serialGc) + '" placeholder="GC / Serial" /></div>';
+          html += '    <div class="field"><label>Burner / Working Press.</label><input type="text" data-idx="' + idx + '" data-field="operatingPressure" value="' + escapeHtml(app.operatingPressure) + '" placeholder="e.g. 19.8 mbar" /></div>';
+          html += '    <div class="field"><label>Heat Input (kW)</label><input type="text" data-idx="' + idx + '" data-field="heatInputKw" value="' + escapeHtml(app.heatInputKw) + '" placeholder="e.g. 24 kW" /></div>';
+          html += "  </div>";
+
+          html += '  <div class="combustion-wrapper">';
+          html += '    <div class="combustion-box high-fire">';
+          html += '      <div class="combustion-header"><span>High Rate / High Fire</span><span id="highBadge_' + idx + '" class="ratio-pill ' + highStatus.cls + '">' + highStatus.label + "</span></div>";
+          html += '      <div class="combustion-grid">';
+          html += '        <div class="field"><label>CO2 (%)</label><input type="number" step="0.01" min="0" max="20" data-idx="' + idx + '" data-rate="high" data-cfield="Co2" value="' + escapeHtml(app.highCo2) + '" placeholder="9.20" /></div>';
+          html += '        <div class="field"><label>CO (ppm)</label><input type="number" step="1" min="0" data-idx="' + idx + '" data-rate="high" data-cfield="CoPpm" value="' + escapeHtml(app.highCoPpm) + '" placeholder="18" /></div>';
+          html += '        <div class="field"><label>CO/CO2 Ratio</label><div class="ratio-input-wrap"><input id="highRatioInput_' + idx + '" type="number" step="0.0001" data-idx="' + idx + '" data-rate="high" data-manual-ratio="1" value="' + escapeHtml(app.highRatio) + '" placeholder="0.0002" />' + (app.highRatioManual ? '<button type="button" class="ratio-reset" data-idx="' + idx + '" data-rate="high">Auto</button>' : "") + "</div></div>";
+          html += "      </div>";
+          html += '      <div class="combustion-extra">';
+          html += '        <div class="field"><label>Flue Temp (C)</label><input type="number" step="0.1" data-idx="' + idx + '" data-field="highFlueTemp" value="' + escapeHtml(app.highFlueTemp) + '" placeholder="68.5" /></div>';
+          html += '        <div class="field"><label>Net Efficiency (%)</label><input type="number" step="0.1" data-idx="' + idx + '" data-field="highEfficiency" value="' + escapeHtml(app.highEfficiency) + '" placeholder="94.2" /></div>';
+          html += "      </div>";
+          html += "    </div>";
+
+          html += '    <div class="combustion-box low-fire">';
+          html += '      <div class="combustion-header"><span>Low Rate / Low Fire</span><span id="lowBadge_' + idx + '" class="ratio-pill ' + lowStatus.cls + '">' + lowStatus.label + "</span></div>";
+          html += '      <div class="combustion-grid">';
+          html += '        <div class="field"><label>CO2 (%)</label><input type="number" step="0.01" min="0" max="20" data-idx="' + idx + '" data-rate="low" data-cfield="Co2" value="' + escapeHtml(app.lowCo2) + '" placeholder="8.70" /></div>';
+          html += '        <div class="field"><label>CO (ppm)</label><input type="number" step="1" min="0" data-idx="' + idx + '" data-rate="low" data-cfield="CoPpm" value="' + escapeHtml(app.lowCoPpm) + '" placeholder="9" /></div>';
+          html += '        <div class="field"><label>CO/CO2 Ratio</label><div class="ratio-input-wrap"><input id="lowRatioInput_' + idx + '" type="number" step="0.0001" data-idx="' + idx + '" data-rate="low" data-manual-ratio="1" value="' + escapeHtml(app.lowRatio) + '" placeholder="0.0001" />' + (app.lowRatioManual ? '<button type="button" class="ratio-reset" data-idx="' + idx + '" data-rate="low">Auto</button>' : "") + "</div></div>";
+          html += "      </div>";
+          html += '      <div class="combustion-extra">';
+          html += '        <div class="field"><label>Flue Temp (C)</label><input type="number" step="0.1" data-idx="' + idx + '" data-field="lowFlueTemp" value="' + escapeHtml(app.lowFlueTemp) + '" placeholder="52.0" /></div>';
+          html += '        <div class="field"><label>Net Efficiency (%)</label><input type="number" step="0.1" data-idx="' + idx + '" data-field="lowEfficiency" value="' + escapeHtml(app.lowEfficiency) + '" placeholder="96.4" /></div>';
+          html += "      </div>";
+          html += "    </div>";
+          html += "  </div>";
+
+          html += '  <div class="checks-grid">';
+          html += '    <div class="field"><label>Safety Device Operation</label><select data-idx="' + idx + '" data-field="safetyDeviceOp">' + buildOptions(passFail, app.safetyDeviceOp) + "</select></div>";
+          html += '    <div class="field"><label>Ventilation Satisfactory</label><select data-idx="' + idx + '" data-field="ventilationSatisfactory">' + buildOptions(passFail, app.ventilationSatisfactory) + "</select></div>";
+          html += '    <div class="field"><label>Flue Flow &amp; Spillage</label><select data-idx="' + idx + '" data-field="flueFlowSpillage">' + buildOptions(passFail, app.flueFlowSpillage) + "</select></div>";
+          html += '    <div class="field"><label>Flame Picture &amp; Burner</label><select data-idx="' + idx + '" data-field="flameBurnerOk">' + buildOptions(passFail, app.flameBurnerOk) + "</select></div>";
+          html += '    <div class="field"><label>Safe to Use?</label><select data-idx="' + idx + '" data-field="applianceSafeToUse">' + buildOptions(safeOpts, app.applianceSafeToUse) + "</select></div>";
+          html += "  </div>";
+          html += "</div>";
+        }
+
+        container.innerHTML = html;
+      }
+
+      // Event delegation for appliance inputs and buttons
+      document.getElementById("appliancesList").addEventListener("input", function (e) {
+        var el = e.target;
+        var idx = parseInt(el.getAttribute("data-idx"), 10);
+        if (isNaN(idx) || !appliances[idx]) return;
+
+        var cfield = el.getAttribute("data-cfield");
+        var rate = el.getAttribute("data-rate");
+        var manualRatio = el.getAttribute("data-manual-ratio");
+        var field = el.getAttribute("data-field");
+
+        if (cfield && rate) {
+          appliances[idx][rate + cfield] = el.value;
+          if (!appliances[idx][rate + "RatioManual"]) {
+            var autoVal = calculateRatio(appliances[idx][rate + "Co2"], appliances[idx][rate + "CoPpm"]);
+            appliances[idx][rate + "Ratio"] = autoVal;
+            var ratioInput = document.getElementById(rate + "RatioInput_" + idx);
+            if (ratioInput) ratioInput.value = autoVal;
+          }
+          var badge = document.getElementById(rate + "Badge_" + idx);
+          if (badge) {
+            var st = getRatioStatus(appliances[idx][rate + "Ratio"]);
+            badge.className = "ratio-pill " + st.cls;
+            badge.textContent = st.label;
+          }
+        } else if (manualRatio && rate) {
+          appliances[idx][rate + "Ratio"] = el.value;
+          appliances[idx][rate + "RatioManual"] = true;
+          var b2 = document.getElementById(rate + "Badge_" + idx);
+          if (b2) {
+            var st2 = getRatioStatus(el.value);
+            b2.className = "ratio-pill " + st2.cls;
+            b2.textContent = st2.label;
+          }
+        } else if (field) {
+          appliances[idx][field] = el.value;
+        }
+      });
+
+      document.getElementById("appliancesList").addEventListener("change", function (e) {
+        var el = e.target;
+        var idx = parseInt(el.getAttribute("data-idx"), 10);
+        var field = el.getAttribute("data-field");
+        if (!isNaN(idx) && appliances[idx] && field) {
+          appliances[idx][field] = el.value;
+        }
+      });
+
+      document.getElementById("appliancesList").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute("data-idx"), 10);
+        if (isNaN(idx)) return;
+
+        if (btn.classList.contains("app-dup-btn")) {
+          var copy = JSON.parse(JSON.stringify(appliances[idx]));
+          copy.id = "app_" + Date.now();
+          appliances.splice(idx + 1, 0, copy);
+          renderAppliances();
+          showToast("Appliance duplicated");
+        } else if (btn.classList.contains("app-del-btn")) {
+          appliances.splice(idx, 1);
+          renderAppliances();
+          showToast("Appliance removed");
+        } else if (btn.classList.contains("ratio-reset")) {
+          var rate = btn.getAttribute("data-rate");
+          appliances[idx][rate + "RatioManual"] = false;
+          appliances[idx][rate + "Ratio"] = calculateRatio(appliances[idx][rate + "Co2"], appliances[idx][rate + "CoPpm"]);
+          renderAppliances();
+        }
+      });
+
+      document.getElementById("addApplianceBtn").addEventListener("click", function () {
+        appliances.push(createEmptyAppliance());
+        renderAppliances();
+        showToast("Added Appliance #" + appliances.length);
+      });
+
+      document.getElementById("copyClientToSiteBtn").addEventListener("click", function () {
+        document.getElementById("siteAddress").value = document.getElementById("clientAddress").value;
+        showToast("Site address copied");
+      });
+
+      document.getElementById("issueDate").addEventListener("change", function (e) {
+        updateNextDueDate(e.target.value);
+      });
+
+      // Signature Pads using Pointer Events + Mouse/Touch fallback
+      var sigPads = {
+        eng: { canvas: null, ctx: null, strokes: [], active: false },
+        cust: { canvas: null, ctx: null, strokes: [], active: false }
+      };
+
+      function setupSigPad(key, canvasId) {
+        var canvas = document.getElementById(canvasId);
+        var ctx = canvas.getContext("2d");
+        sigPads[key].canvas = canvas;
+        sigPads[key].ctx = ctx;
+
+        function sizePad() {
+          var rect = canvas.getBoundingClientRect();
+          var w = rect.width > 0 ? rect.width : 340;
+          var h = rect.height > 0 ? rect.height : 145;
+          var dpr = window.devicePixelRatio || 1;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = "#0d3b3e";
+          redrawPad(key);
+        }
+
+        function pointFromEvent(ev) {
+          var rect = canvas.getBoundingClientRect();
+          var clientX = ev.clientX;
+          var clientY = ev.clientY;
+          if ((clientX == null || clientY == null) && ev.touches && ev.touches.length) {
+            clientX = ev.touches[0].clientX;
+            clientY = ev.touches[0].clientY;
+          } else if ((clientX == null || clientY == null) && ev.changedTouches && ev.changedTouches.length) {
+            clientX = ev.changedTouches[0].clientX;
+            clientY = ev.changedTouches[0].clientY;
+          }
+          return {
+            x: (clientX || 0) - rect.left,
+            y: (clientY || 0) - rect.top
+          };
+        }
+
+        function onDown(ev) {
+          ev.preventDefault();
+          sigPads[key].active = true;
+          var pt = pointFromEvent(ev);
+          sigPads[key].strokes.push([pt]);
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+        }
+
+        function onMove(ev) {
+          if (!sigPads[key].active) return;
+          ev.preventDefault();
+          var pt = pointFromEvent(ev);
+          var stroke = sigPads[key].strokes[sigPads[key].strokes.length - 1];
+          if (stroke) stroke.push(pt);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        }
+
+        function onUp() {
+          sigPads[key].active = false;
+        }
+
+        if (window.PointerEvent) {
+          canvas.addEventListener("pointerdown", onDown, { passive: false });
+          canvas.addEventListener("pointermove", onMove, { passive: false });
+          window.addEventListener("pointerup", onUp);
+        } else {
+          canvas.addEventListener("mousedown", onDown);
+          canvas.addEventListener("mousemove", onMove);
+          window.addEventListener("mouseup", onUp);
+          canvas.addEventListener("touchstart", onDown, { passive: false });
+          canvas.addEventListener("touchmove", onMove, { passive: false });
+          window.addEventListener("touchend", onUp);
+        }
+
+        sizePad();
+        window.addEventListener("resize", sizePad);
+      }
+
+      function redrawPad(key) {
+        var pad = sigPads[key];
+        if (!pad.canvas || !pad.ctx) return;
+        var rect = pad.canvas.getBoundingClientRect();
+        pad.ctx.clearRect(0, 0, rect.width || 400, rect.height || 160);
+        pad.ctx.lineWidth = 2.4;
+        pad.ctx.lineCap = "round";
+        pad.ctx.lineJoin = "round";
+        pad.ctx.strokeStyle = "#0d3b3e";
+        for (var i = 0; i < pad.strokes.length; i++) {
+          var st = pad.strokes[i];
+          if (!st.length) continue;
+          pad.ctx.beginPath();
+          pad.ctx.moveTo(st[0].x, st[0].y);
+          for (var j = 1; j < st.length; j++) {
+            pad.ctx.lineTo(st[j].x, st[j].y);
+          }
+          pad.ctx.stroke();
+        }
+      }
+
+      function undoPad(key) {
+        sigPads[key].strokes.pop();
+        redrawPad(key);
+      }
+
+      function clearPad(key) {
+        sigPads[key].strokes = [];
+        redrawPad(key);
+      }
+
+      function getPadDataUrl(key) {
+        if (!sigPads[key].strokes.length || !sigPads[key].canvas) return "";
+        return sigPads[key].canvas.toDataURL("image/png");
+      }
+
+      function setPadFromDataUrl(key, url) {
+        clearPad(key);
+        if (!url || !sigPads[key].canvas) return;
+        var img = new Image();
+        img.onload = function () {
+          var rect = sigPads[key].canvas.getBoundingClientRect();
+          sigPads[key].ctx.drawImage(img, 0, 0, rect.width || 340, rect.height || 145);
+        };
+        img.src = url;
+      }
+
+      document.getElementById("engUndoBtn").addEventListener("click", function () { undoPad("eng"); });
+      document.getElementById("engClearBtn").addEventListener("click", function () { clearPad("eng"); });
+      document.getElementById("custUndoBtn").addEventListener("click", function () { undoPad("cust"); });
+      document.getElementById("custClearBtn").addEventListener("click", function () { clearPad("cust"); });
+
+      // Profile & Archive
+      function getProfile() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY_PROFILE) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function loadProfileUI() {
+        var p = getProfile();
+        if (p.company) document.getElementById("profCompany").value = p.company;
+        if (p.engineer) document.getElementById("profEngineer").value = p.engineer;
+        if (p.gasSafe) document.getElementById("profGasSafe").value = p.gasSafe;
+        if (p.idCard) document.getElementById("profIdCard").value = p.idCard;
+        if (p.oftec) document.getElementById("profOftec").value = p.oftec;
+        if (p.phone) document.getElementById("profPhone").value = p.phone;
+      }
+
+      document.getElementById("saveProfileBtn").addEventListener("click", function () {
+        var p = {
+          company: document.getElementById("profCompany").value.trim(),
+          engineer: document.getElementById("profEngineer").value.trim(),
+          gasSafe: document.getElementById("profGasSafe").value.trim(),
+          idCard: document.getElementById("profIdCard").value.trim(),
+          oftec: document.getElementById("profOftec").value.trim(),
+          phone: document.getElementById("profPhone").value.trim()
+        };
+        localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(p));
+        showToast("Engineer defaults saved");
+      });
+
+      function collectCert() {
+        var profile = {
+          company: document.getElementById("profCompany").value.trim() || "Frenchy's Heating and Cooling",
+          engineer: document.getElementById("profEngineer").value.trim(),
+          gasSafe: document.getElementById("profGasSafe").value.trim(),
+          idCard: document.getElementById("profIdCard").value.trim(),
+          oftec: document.getElementById("profOftec").value.trim(),
+          phone: document.getElementById("profPhone").value.trim()
+        };
+        return {
+          id: currentCertId || "cert_" + Date.now(),
+          savedAt: new Date().toISOString(),
+          certType: document.getElementById("certType").value,
+          certNumber: document.getElementById("certNumber").value.trim() || generateCertNumber(),
+          overallOutcome: document.getElementById("overallOutcome").value,
+          issueDate: document.getElementById("issueDate").value,
+          nextDueDate: document.getElementById("nextDueDate").value,
+          gasTightness: document.getElementById("gasTightness").value,
+          clientName: document.getElementById("clientName").value.trim(),
+          clientContact: document.getElementById("clientContact").value.trim(),
+          clientAddress: document.getElementById("clientAddress").value.trim(),
+          siteAddress: document.getElementById("siteAddress").value.trim(),
+          sitePostcode: document.getElementById("sitePostcode").value.trim().toUpperCase(),
+          tenantName: document.getElementById("tenantName").value.trim(),
+          coAlarmFitted: document.getElementById("coAlarmFitted").value,
+          smokeAlarmFitted: document.getElementById("smokeAlarmFitted").value,
+          flueAnalyserModel: document.getElementById("flueAnalyserModel").value.trim(),
+          defectsNotes: document.getElementById("defectsNotes").value.trim(),
+          appliances: JSON.parse(JSON.stringify(appliances)),
+          engSig: getPadDataUrl("eng"),
+          custSig: getPadDataUrl("cust"),
+          profile: profile
+        };
+      }
+
+      function getArchive() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY_CERTS);
+          var list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveArchive(list) {
+        localStorage.setItem(STORAGE_KEY_CERTS, JSON.stringify(list));
+        document.getElementById("archiveCount").textContent = String(list.length);
+      }
+
+      function saveRecord() {
+        var cert = collectCert();
+        currentCertId = cert.id;
+        var list = getArchive();
+        var found = -1;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === cert.id) {
+            found = i;
+            break;
+          }
+        }
+        if (found >= 0) list[found] = cert;
+        else list.unshift(cert);
+        saveArchive(list);
+        renderArchive();
+        showToast("Saved " + cert.certNumber);
+        return cert;
+      }
+
+      document.getElementById("saveCertBtn").addEventListener("click", saveRecord);
+
+      function renderArchive() {
+        var list = getArchive();
+        document.getElementById("archiveCount").textContent = String(list.length);
+        var q = document.getElementById("archiveSearch").value.trim().toLowerCase();
+        var out = "";
+        for (var i = 0; i < list.length; i++) {
+          var c = list[i];
+          var hay = ((c.certNumber || "") + " " + (c.clientName || "") + " " + (c.siteAddress || "") + " " + (c.sitePostcode || "")).toLowerCase();
+          if (q && hay.indexOf(q) === -1) continue;
+          out += '<div class="archive-item">';
+          out += '  <div class="archive-meta">';
+          out += "    <h4>" + escapeHtml(c.certNumber) + " &bull; " + escapeHtml(c.clientName || "Unnamed Client") + "</h4>";
+          out += "    <p>" + escapeHtml(c.siteAddress || "No site address") + " (" + escapeHtml(c.sitePostcode || "No Postcode") + ") &bull; " + escapeHtml(c.issueDate) + " &bull; <strong>" + escapeHtml(c.overallOutcome) + "</strong></p>";
+          out += "  </div>";
+          out += '  <div class="archive-btns">';
+          out += '    <button type="button" class="btn btn-outline btn-sm arch-edit" data-id="' + escapeHtml(c.id) + '">Edit</button>';
+          out += '    <button type="button" class="btn btn-primary btn-sm arch-pdf" data-id="' + escapeHtml(c.id) + '">Download PDF</button>';
+          out += '    <button type="button" class="btn btn-danger btn-sm arch-del" data-id="' + escapeHtml(c.id) + '">Delete</button>';
+          out += "  </div>";
+          out += "</div>";
+        }
+        document.getElementById("archiveList").innerHTML = out || '<p style="color:var(--muted); font-size:0.88rem;">No saved certificates yet.</p>';
+      }
+
+      document.getElementById("archiveSearch").addEventListener("input", renderArchive);
+
+      document.getElementById("archiveList").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        var id = btn.getAttribute("data-id");
+        if (!id) return;
+        var list = getArchive();
+        var cert = null;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) { cert = list[i]; break; }
+        }
+        if (btn.classList.contains("arch-edit") && cert) {
+          currentCertId = cert.id;
+          document.getElementById("certType").value = cert.certType || "CP12 / Domestic Landlord Gas Safety Record";
+          document.getElementById("certNumber").value = cert.certNumber || generateCertNumber();
+          document.getElementById("overallOutcome").value = cert.overallOutcome || "PASS - Safe to Use";
+          document.getElementById("issueDate").value = cert.issueDate || "";
+          document.getElementById("nextDueDate").value = cert.nextDueDate || "";
+          document.getElementById("gasTightness").value = cert.gasTightness || "Pass - Tightness Satisfactory (21 mbar)";
+          document.getElementById("clientName").value = cert.clientName || "";
+          document.getElementById("clientContact").value = cert.clientContact || "";
+          document.getElementById("clientAddress").value = cert.clientAddress || "";
+          document.getElementById("siteAddress").value = cert.siteAddress || "";
+          document.getElementById("sitePostcode").value = cert.sitePostcode || "";
+          document.getElementById("tenantName").value = cert.tenantName || "";
+          document.getElementById("coAlarmFitted").value = cert.coAlarmFitted || "Yes - Tested & Audible";
+          document.getElementById("smokeAlarmFitted").value = cert.smokeAlarmFitted || "Yes - Operational";
+          document.getElementById("flueAnalyserModel").value = cert.flueAnalyserModel || "Anton Sprint Pro2";
+          document.getElementById("defectsNotes").value = cert.defectsNotes || "";
+          appliances = (cert.appliances && cert.appliances.length) ? cert.appliances : [createEmptyAppliance()];
+          renderAppliances();
+          setPadFromDataUrl("eng", cert.engSig);
+          setPadFromDataUrl("cust", cert.custSig);
+          switchTab("formTab");
+          showToast("Loaded " + cert.certNumber);
+        } else if (btn.classList.contains("arch-pdf") && cert) {
+          downloadPdf(cert, false);
+        } else if (btn.classList.contains("arch-del")) {
+          var next = list.filter(function (item) { return item.id !== id; });
+          saveArchive(next);
+          renderArchive();
+          showToast("Deleted certificate");
+        }
+      });
+
+      document.getElementById("newBlankBtn").addEventListener("click", function () {
+        currentCertId = null;
+        document.getElementById("certNumber").value = generateCertNumber();
+        setDefaultDates();
+        var ids = ["clientName", "clientContact", "clientAddress", "siteAddress", "sitePostcode", "tenantName", "defectsNotes"];
+        for (var i = 0; i < ids.length; i++) {
+          document.getElementById(ids[i]).value = "";
+        }
+        document.getElementById("overallOutcome").value = "PASS - Safe to Use";
+        appliances = [createEmptyAppliance()];
+        renderAppliances();
+        clearPad("eng");
+        clearPad("cust");
+        showToast("New blank certificate ready");
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", function () {
+        var blob = new Blob([JSON.stringify(getArchive(), null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Frenchys-Certs-Backup.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("JSON backup exported");
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var arr = JSON.parse(reader.result);
+            if (!Array.isArray(arr)) throw new Error("Bad JSON");
+            var existing = getArchive();
+            var map = {};
+            for (var i = 0; i < existing.length; i++) map[existing[i].id] = existing[i];
+            for (var j = 0; j < arr.length; j++) if (arr[j] && arr[j].id) map[arr[j].id] = arr[j];
+            var merged = Object.keys(map).map(function (k) { return map[k]; });
+            saveArchive(merged);
+            renderArchive();
+            showToast("Imported " + arr.length + " record(s)");
+          } catch (err) {
+            showToast("Could not import JSON");
+          }
+        };
+        reader.readAsText(f);
+      });
+
+      // Certificate Preview & PDF Generation
+      function buildCertHtml(cert) {
+        var p = cert.profile || {};
+        var apps = cert.appliances || [];
+        var appsHtml = "";
+        for (var i = 0; i < apps.length; i++) {
+          var app = apps[i];
+          appsHtml += '<div class="cert-appliance-block">';
+          appsHtml += '  <div class="cert-app-head"><span>Appliance #' + (i + 1) + ": " + escapeHtml(app.applianceType) + " — " + escapeHtml(app.makeModel || "N/A") + "</span><span>Safe to Use: " + escapeHtml(app.applianceSafeToUse) + "</span></div>";
+          appsHtml += '  <div class="cert-row"><span>Location: <strong>' + escapeHtml(app.location || "N/A") + "</strong> | Flue: <strong>" + escapeHtml(app.flueType) + "</strong></span><span>Serial/GC: <strong>" + escapeHtml(app.serialGc || "N/A") + "</strong> | Pressure: <strong>" + escapeHtml(app.operatingPressure || "N/A") + "</strong> | Input: <strong>" + escapeHtml(app.heatInputKw || "N/A") + "</strong></span></div>";
+          appsHtml += '  <table class="cert-table"><thead><tr><th>Combustion Rate</th><th>CO2 (%)</th><th>CO (ppm)</th><th>CO/CO2 Ratio</th><th>Flue Temp (C)</th><th>Net Eff. (%)</th></tr></thead><tbody>';
+          appsHtml += "    <tr><td><strong>High Rate / High Fire</strong></td><td>" + escapeHtml(app.highCo2 || "-") + "</td><td>" + escapeHtml(app.highCoPpm || "-") + "</td><td><strong>" + escapeHtml(app.highRatio || "-") + "</strong></td><td>" + escapeHtml(app.highFlueTemp || "-") + "</td><td>" + escapeHtml(app.highEfficiency || "-") + "</td></tr>";
+          appsHtml += "    <tr><td><strong>Low Rate / Low Fire</strong></td><td>" + escapeHtml(app.lowCo2 || "-") + "</td><td>" + escapeHtml(app.lowCoPpm || "-") + "</td><td><strong>" + escapeHtml(app.lowRatio || "-") + "</strong></td><td>" + escapeHtml(app.lowFlueTemp || "-") + "</td><td>" + escapeHtml(app.lowEfficiency || "-") + "</td></tr>";
+          appsHtml += "  </tbody></table>";
+          appsHtml += '  <div class="cert-row" style="margin-top:6px;"><span>Safety Devices: <strong>' + escapeHtml(app.safetyDeviceOp) + "</strong></span><span>Ventilation: <strong>" + escapeHtml(app.ventilationSatisfactory) + "</strong></span><span>Flue Flow/Spillage: <strong>" + escapeHtml(app.flueFlowSpillage) + "</strong></span><span>Flame/Burner: <strong>" + escapeHtml(app.flameBurnerOk) + "</strong></span></div>';
+          appsHtml += "</div>";
+        }
+
+        return (
+          '<div class="cert-doc-header">' +
+          '  <div class="cert-doc-brand">' +
+          '    <svg width="44" height="44" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#c86d3b" stroke="#0d3b3e" stroke-width="3"/><path d="M16 24C12 12 16 6 22 10L26 20" fill="#2b211c"/><path d="M48 24C52 12 48 6 42 10L38 20" fill="#2b211c"/><ellipse cx="32" cy="36" rx="18" ry="16" fill="#3a2d27"/><ellipse cx="32" cy="41" rx="11" ry="8" fill="#d9b38c"/><circle cx="25" cy="32" r="2.5" fill="#fff"/><circle cx="39" cy="32" r="2.5" fill="#fff"/><ellipse cx="32" cy="38" rx="4" ry="2.5" fill="#111"/></svg>' +
+          "    <div><h1>" + escapeHtml(p.company || "Frenchy's Heating and Cooling") + "</h1>" +
+          "    <p>Gas Safe Reg: <strong>" + escapeHtml(p.gasSafe || "Pending") + "</strong> | ID Card: <strong>" + escapeHtml(p.idCard || "N/A") + "</strong> | OFTEC: <strong>" + escapeHtml(p.oftec || "N/A") + "</strong></p>" +
+          "    <p>" + escapeHtml(p.phone || "East Anglia & Essex Commercial & Domestic Heating") + "</p></div>" +
+          "  </div>" +
+          '  <div class="cert-doc-badge"><div class="doc-type">' + escapeHtml(cert.certType) + '</div><div class="doc-num">Cert No: ' + escapeHtml(cert.certNumber) + '</div><div style="font-size:11px;margin-top:2px;">Outcome: <strong>' + escapeHtml(cert.overallOutcome) + "</strong></div></div>" +
+          "</div>" +
+          '<div class="cert-grid-2">' +
+          '  <div class="cert-box"><h3>Client / Landlord Details</h3>' +
+          '    <div class="cert-row"><span>Name:</span><span>' + escapeHtml(cert.clientName || "-") + "</span></div>" +
+          '    <div class="cert-row"><span>Address:</span><span>' + escapeHtml(cert.clientAddress || "-") + "</span></div>" +
+          '    <div class="cert-row"><span>Contact:</span><span>' + escapeHtml(cert.clientContact || "-") + "</span></div>" +
+          "  </div>" +
+          '  <div class="cert-box"><h3>Installation Site &amp; Dates</h3>' +
+          '    <div class="cert-row"><span>Site Address:</span><span>' + escapeHtml(cert.siteAddress || "-") + " (" + escapeHtml(cert.sitePostcode || "") + ")</span></div>" +
+          '    <div class="cert-row"><span>Tenant / Contact:</span><span>' + escapeHtml(cert.tenantName || "-") + "</span></div>" +
+          '    <div class="cert-row"><span>Issue Date:</span><span>' + escapeHtml(cert.issueDate) + " | Next Due: " + escapeHtml(cert.nextDueDate) + "</span></div>" +
+          "  </div>" +
+          "</div>" +
+          '<div class="cert-box" style="margin-bottom:12px;"><h3>Installation &amp; Safety Checks</h3>' +
+          '  <div class="cert-row"><span>Tightness / Pressure: <strong>' + escapeHtml(cert.gasTightness) + "</strong></span><span>CO Alarm: <strong>" + escapeHtml(cert.coAlarmFitted) + "</strong></span><span>Smoke Alarm: <strong>" + escapeHtml(cert.smokeAlarmFitted) + "</strong></span><span>Analyser: <strong>" + escapeHtml(cert.flueAnalyserModel || "N/A") + "</strong></span></div>' +
+          "</div>" +
+          appsHtml +
+          '<div class="cert-box" style="margin-bottom:12px;"><h3>Defects Identified, Warning Notices &amp; Engineer Comments</h3><p style="margin:0;font-size:11px;white-space:pre-wrap;">' + escapeHtml(cert.defectsNotes || "No safety defects recorded at time of inspection.") + "</p></div>" +
+          '<div class="cert-sigs">' +
+          '  <div class="cert-sig-card"><strong style="font-size:11px;color:#0d3b3e;">Engineer Signature (' + escapeHtml(p.engineer || "Lead Engineer") + ")</strong>" +
+          (cert.engSig ? '<img src="' + cert.engSig + '" alt="Engineer Signature" />' : '<div style="height:54px;border-bottom:1px dashed #999;margin:6px 0;"></div>') +
+          '<div style="font-size:10px;color:#526769;">Date: ' + escapeHtml(cert.issueDate) + "</div></div>" +
+          '  <div class="cert-sig-card"><strong style="font-size:11px;color:#0d3b3e;">Customer / Responsible Person Signature</strong>' +
+          (cert.custSig ? '<img src="' + cert.custSig + '" alt="Customer Signature" />' : '<div style="height:54px;border-bottom:1px dashed #999;margin:6px 0;"></div>') +
+          '<div style="font-size:10px;color:#526769;">Received by: ' + escapeHtml(cert.tenantName || cert.clientName || "Site Representative") + "</div></div>" +
+          "</div>"
+        );
+      }
+
+      function openPreview(cert) {
+        activePreviewCert = cert;
+        document.getElementById("certificateDocument").innerHTML = buildCertHtml(cert);
+        document.getElementById("previewModal").classList.add("open");
+        var shareBtn = document.getElementById("modalSharePdfBtn");
+        shareBtn.style.display = (navigator.share && navigator.canShare) ? "inline-flex" : "none";
+      }
+
+      document.getElementById("previewCertBtn").addEventListener("click", function () {
+        openPreview(collectCert());
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", function () {
+        document.getElementById("previewModal").classList.remove("open");
+      });
+
+      document.getElementById("modalPrintBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      function buildPdfBlob(cert) {
+        var p = cert.profile || {};
+        var lines = [
+          (p.company || "Frenchy's Heating and Cooling") + " - " + (cert.certType || ""),
+          "Certificate No: " + (cert.certNumber || "") + " | Outcome: " + (cert.overallOutcome || ""),
+          "Issue Date: " + (cert.issueDate || "") + " | Next Due: " + (cert.nextDueDate || ""),
+          "Client: " + (cert.clientName || "N/A") + " | Contact: " + (cert.clientContact || "N/A"),
+          "Site: " + (cert.siteAddress || "N/A") + " (" + (cert.sitePostcode || "") + ") | Tenant: " + (cert.tenantName || "N/A"),
+          "Tightness: " + (cert.gasTightness || "") + " | CO Alarm: " + (cert.coAlarmFitted || ""),
+          "------------------------------------------------------------------------"
+        ];
+        var apps = cert.appliances || [];
+        for (var i = 0; i < apps.length; i++) {
+          var a = apps[i];
+          lines.push("Appliance #" + (i + 1) + ": " + (a.applianceType || "") + " - " + (a.makeModel || "") + " (" + (a.location || "") + ")");
+          lines.push("  HIGH: CO2=" + (a.highCo2 || "-") + "% | CO=" + (a.highCoPpm || "-") + "ppm | Ratio=" + (a.highRatio || "-") + " | Flue=" + (a.highFlueTemp || "-") + "C | Eff=" + (a.highEfficiency || "-") + "%");
+          lines.push("  LOW:  CO2=" + (a.lowCo2 || "-") + "% | CO=" + (a.lowCoPpm || "-") + "ppm | Ratio=" + (a.lowRatio || "-") + " | Flue=" + (a.lowFlueTemp || "-") + "C | Eff=" + (a.lowEfficiency || "-") + "%");
+          lines.push("  Checks: Safety=" + a.safetyDeviceOp + " | Vent=" + a.ventilationSatisfactory + " | Flue=" + a.flueFlowSpillage + " | Flame=" + a.flameBurnerOk + " | Safe=" + a.applianceSafeToUse);
+        }
+        lines.push("------------------------------------------------------------------------");
+        lines.push("Notes: " + (cert.defectsNotes || "None"));
+        lines.push("Engineer: " + (p.engineer || "N/A") + " | Gas Safe: " + (p.gasSafe || "N/A") + " | Eng Sig: " + (cert.engSig ? "Signed" : "None") + " | Cust Sig: " + (cert.custSig ? "Signed" : "None"));
+
+        function esc(s) {
+          var out = "";
+          var str = String(s);
+          for (var k = 0; k < str.length; k++) {
+            var ch = str.charAt(k);
+            var code = str.charCodeAt(k);
+            if (ch === "\\" || ch === "(" || ch === ")") out += "\\" + ch;
+            else if (code >= 32 && code <= 126) out += ch;
+            else out += " ";
+          }
+          return out;
+        }
+
+        // Paginate lines (~44 lines per page)
+        var perPage = 44;
+        var pages = [];
+        for (var pIdx = 0; pIdx < lines.length; pIdx += perPage) {
+          pages.push(lines.slice(pIdx, pIdx + perPage));
+        }
+        if (!pages.length) pages.push(["Certificate"]);
+
+        var objects = [];
+        var pageObjIds = [];
+        var nextObjId = 3;
+
+        // Reserve object 1 = Catalog, object 2 = Pages
+        var fontObjId = nextObjId++;
+        objects.push(fontObjId + " 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj");
+
+        for (var pg = 0; pg < pages.length; pg++) {
+          var contentObjId = nextObjId++;
+          var pageObjId = nextObjId++;
+          pageObjIds.push(pageObjId);
+
+          var y = 795;
+          var ops = [];
+          for (var l = 0; l < pages[pg].length; l++) {
+            var txt = esc(pages[pg][l].slice(0, 96));
+            ops.push("BT /F1 9.5 Tf 36 " + y + " Td (" + txt + ") Tj ET");
+            y -= 16;
+          }
+          var streamStr = ops.join("\n");
+          objects.push(contentObjId + " 0 obj << /Length " + streamStr.length + " >> stream\n" + streamStr + "\nendstream endobj");
+          objects.push(pageObjId + " 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents " + contentObjId + " 0 R /Resources << /Font << /F1 " + fontObjId + " 0 R >> >> >> endobj");
+        }
+
+        var kidsStr = pageObjIds.map(function (id) { return id + " 0 R"; }).join(" ");
+        var pagesObj = "2 0 obj << /Type /Pages /Kids [" + kidsStr + "] /Count " + pageObjIds.length + " >> endobj";
+        var catalogObj = "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj";
+
+        var allObjs = [catalogObj, pagesObj].concat(objects);
+        var pdfStr = "%PDF-1.4\n";
+        var offsets = [0];
+        for (var o = 0; o < allObjs.length; o++) {
+          offsets.push(pdfStr.length);
+          pdfStr += allObjs[o] + "\n";
+        }
+        var xrefPos = pdfStr.length;
+        pdfStr += "xref\n0 " + (allObjs.length + 1) + "\n0000000000 65535 f \n";
+        for (var x = 1; x < offsets.length; x++) {
+          pdfStr += String(offsets[x]).padStart(10, "0") + " 00000 n \n";
+        }
+        pdfStr += "trailer << /Size " + (allObjs.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+        return new Blob([pdfStr], { type: "application/pdf" });
+      }
+
+      function downloadPdf(cert, shareInstead) {
+        var safeNum = (cert.certNumber || "Cert").replace(/[^a-zA-Z0-9_-]/g, "_");
+        var safePost = (cert.sitePostcode || "Record").replace(/[^a-zA-Z0-9_-]/g, "");
+        var filename = "Frenchys-Cert-" + safeNum + "-" + safePost + ".pdf";
+        var blob = buildPdfBlob(cert);
+
+        if (shareInstead && navigator.share && navigator.canShare) {
+          var file = new File([blob], filename, { type: "application/pdf" });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ title: filename, files: [file] }).catch(function () {});
+            return;
+          }
+        }
+
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        showToast("Downloaded " + filename);
+      }
+
+      document.getElementById("downloadPdfBtn").addEventListener("click", function () {
+        var cert = saveRecord();
+        downloadPdf(cert, false);
+      });
+
+      document.getElementById("modalDownloadPdfBtn").addEventListener("click", function () {
+        if (activePreviewCert) downloadPdf(activePreviewCert, false);
+      });
+
+      document.getElementById("modalSharePdfBtn").addEventListener("click", function () {
+        if (activePreviewCert) downloadPdf(activePreviewCert, true);
+      });
+
+      // Tabs
+      function switchTab(tabId) {
+        var btns = document.querySelectorAll(".tab-btn");
+        for (var i = 0; i < btns.length; i++) {
+          if (btns[i].getAttribute("data-tab") === tabId) btns[i].classList.add("active");
+          else btns[i].classList.remove("active");
+        }
+        var panels = document.querySelectorAll(".tab-panel");
+        for (var j = 0; j < panels.length; j++) {
+          if (panels[j].id === tabId) panels[j].classList.add("active");
+          else panels[j].classList.remove("active");
+        }
+        if (tabId === "archiveTab") renderArchive();
+      }
+
+      var tabButtons = document.querySelectorAll(".tab-btn");
+      for (var t = 0; t < tabButtons.length; t++) {
+        tabButtons[t].addEventListener("click", function () {
+          switchTab(this.getAttribute("data-tab"));
+        });
+      }
+
+      // Boot immediately
+      loadProfileUI();
+      document.getElementById("certNumber").value = generateCertNumber();
+      setDefaultDates();
+      appliances = [createEmptyAppliance()];
+      renderAppliances();
+      setupSigPad("eng", "engSigCanvas");
+      setupSigPad("cust", "custSigCanvas");
+      renderArchive();
+    })();
+  </script>
+</body>
+</html>
